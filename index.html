@@ -128,6 +128,7 @@ em{font-style:normal}
 .btn.ghost:hover{background-image:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));transform:translateY(-2px);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.22),0 18px 34px -20px rgba(0,0,0,.95)}
 .btn.sm{--h:38px;padding:0 18px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none !important}
 .btn.sm svg{width:15px;height:15px}
 
 .icon-btn:hover svg{transform:scale(1.12)}
@@ -232,7 +233,8 @@ h1,h2,h3{margin:0;letter-spacing:-.8px}
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(8px)}
 .hero-badge i{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
-.hero-txt h1{font-size:clamp(32px,4.6vw,54px);line-height:1.02;font-weight:800;margin:18px 0 16px;letter-spacing:-2.2px}
+.hero-txt h1{font-size:clamp(30px,4.4vw,50px);line-height:1.04;font-weight:800;margin:18px 0 16px;letter-spacing:-2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hero-txt h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.5px;
   background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
 .hero-txt p{color:rgba(255,255,255,.76);font-size:14.5px;line-height:1.7;margin:0 0 24px;max-width:56ch;letter-spacing:0;
@@ -425,10 +427,65 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,.8,.2,1);
   box-shadow:0 30px 60px -24px rgba(0,0,0,1);max-width:88vw;text-align:center;backdrop-filter:blur(16px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.np.open ~ .toast{bottom:auto;top:74px;transform:translate(-50%,-14px)}
+.np.open ~ .toast.show{transform:translate(-50%,0)}
 
 .tabbar{display:none}
 #view.anim{animation:viewIn .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------------- auth ---------------- */
+.auth{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;overflow-y:auto;
+  background:
+    radial-gradient(900px 620px at 18% -6%, rgba(99,102,241,.38), transparent 62%),
+    radial-gradient(820px 520px at 92% 4%, rgba(34,211,238,.22), transparent 58%),
+    radial-gradient(700px 500px at 50% 110%, rgba(139,92,246,.2), transparent 60%),
+    #05050a;
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.auth.show{opacity:1;pointer-events:auto}
+.auth-card{width:100%;max-width:430px;padding:34px 32px 28px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.12),0 50px 90px -50px rgba(0,0,0,1);
+  animation:authIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes authIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.auth-card h2{font-size:25px;font-weight:800;letter-spacing:-1px;margin:0 0 8px}
+.auth-card .sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 22px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
+.auth-tab{flex:1;padding:10px;border-radius:12px;font-size:13px;font-weight:700;color:var(--muted);
+  background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:.2s}
+.auth-tab.active{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);font-weight:800;margin-bottom:7px}
+.field input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  color:var(--txt);padding:0 15px;font-size:14px;outline:none;transition:.2s}
+.field input::placeholder{color:var(--dim)}
+.field input:focus{background:rgba(255,255,255,.08);border-color:rgba(34,211,238,.55);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.auth-msg{font-size:12.5px;line-height:1.55;padding:11px 13px;border-radius:11px;margin-bottom:13px;display:none}
+.auth-msg.show{display:block}
+.auth-msg.err{background:rgba(239,68,68,.1);box-shadow:inset 0 0 0 1px rgba(239,68,68,.3);color:#fecaca}
+.auth-msg.ok{background:rgba(34,197,94,.1);box-shadow:inset 0 0 0 1px rgba(34,197,94,.3);color:#bbf7d0}
+.auth-submit{width:100%;height:48px;margin-top:6px}
+.auth-alt{text-align:center;margin-top:16px;font-size:12.5px;color:var(--dim)}
+.auth-alt button{color:var(--muted);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.auth-alt button:hover{color:#fff}
+.auth-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);line-height:1.7;text-align:center}
+.auth-spin{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .8s linear infinite;margin:0 auto}
+
+/* signed-in user chip */
+.side-user{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;margin-bottom:8px;
+  background:linear-gradient(180deg,rgba(34,211,238,.1),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(34,211,238,.22)}
+.side-user .side-ava{background:linear-gradient(135deg,#6366f1,#22d3ee)}
+.side-user .side-card-txt{flex:1}
+.side-user .side-card-txt b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-btn{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:var(--muted);padding:6px 9px;border-radius:9px;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:.18s}
+.mini-btn:hover{color:#fff;background:rgba(255,255,255,.15)}
+.acc-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.acc-row .side-ava{width:46px;height:46px;font-size:18px}
+.acc-mail{font-weight:700;font-size:14.5px}
+.acc-sub{color:var(--muted);font-size:12.5px;margin-top:3px}
 
 /* ---------------- about ---------------- */
 .about{display:grid;gap:18px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
@@ -479,6 +536,58 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 .row-arrow:active{transform:scale(.92)}
 .row-arrow[disabled]{opacity:.28;pointer-events:none}
 @media (max-width:900px){.row-arrow{display:none}}
+
+/* ---------------- now playing (full screen) ---------------- */
+.np{position:fixed;inset:0;z-index:85;display:flex;justify-content:center;background:#05050b;isolation:isolate;
+  transform:translate3d(0,100%,0);transition:transform .46s cubic-bezier(.2,.85,.2,1);overflow:hidden;visibility:hidden}
+.np.open{transform:translate3d(0,0,0);visibility:visible}
+.np-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;transform:scale(1.35)}
+.np-veil{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 50% 8%, rgba(6,6,14,.15), rgba(5,5,11,.82) 58%, #05050b 92%)}
+.np-inner{position:relative;z-index:2;width:100%;max-width:540px;height:100%;display:flex;flex-direction:column;
+  gap:16px;padding:16px 28px calc(26px + env(safe-area-inset-bottom))}
+.np-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px}
+.np-label{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:800}
+.np-art{flex:1;display:grid;place-items:center;min-height:0;padding:6px 0}
+.np-art img{width:min(100%,420px);aspect-ratio:1/1;object-fit:cover;border-radius:26px;
+  box-shadow:0 60px 100px -50px rgba(0,0,0,1),0 0 0 1px rgba(255,255,255,.13),0 0 90px -34px rgba(34,211,238,.75)}
+.np-meta{text-align:center;padding:0 4px}
+.np-title{font-size:23px;font-weight:800;letter-spacing:-.9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-artist{color:var(--muted);font-size:13.5px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-seek{display:flex;align-items:center;gap:12px;margin-top:2px}
+.np-seek span{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:34px;text-align:center;font-weight:600}
+.np-seek input{flex:1}
+.np-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:2px}
+.np-controls .play-btn{width:64px;height:64px}
+.np-controls .play-btn svg{width:24px;height:24px}
+.np-extra{display:flex;align-items:center;justify-content:center;gap:16px;padding-bottom:2px}
+.np .icon-btn{width:44px;height:44px}
+.np .icon-btn svg{width:20px;height:20px}
+
+/* hero rotation */
+.hero-txt>*{transition:opacity .32s ease,transform .32s ease}
+.hero.swapping .hero-txt>*{opacity:0;transform:translateY(9px)}
+.hero-art img{transition:opacity .32s ease,transform .32s ease}
+.hero.swapping .hero-art img{opacity:0;transform:scale(.96)}
+.hero-dots{display:flex;gap:6px;margin-top:22px}
+.hero-dot{width:20px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);padding:0;transition:.35s}
+.hero-dot:hover{background:rgba(255,255,255,.5)}
+.hero-dot.on{width:40px;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+
+/* artwork tinted detail header */
+.detail::before{background-image:var(--glow,none);background-size:cover;background-position:center;
+  filter:blur(56px) saturate(1.6);opacity:.55;border-radius:50%}
+
+@media (max-width:900px){
+  .np-inner{padding:10px 22px calc(20px + env(safe-area-inset-bottom));gap:14px;max-width:100%}
+  .np-art img{width:min(100%,340px);border-radius:22px}
+  .np-title{font-size:20px}
+  .np-controls .play-btn{width:58px;height:58px}
+  .np-controls .play-btn svg{width:22px;height:22px}
+  .np-controls{gap:14px}
+  .np .icon-btn{width:40px;height:40px}
+  .hero-dots{margin-top:18px}
+}
 
 @media (max-width:1180px){
   .app{grid-template-columns:224px 1fr}
@@ -599,6 +708,11 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       <a href="#/search?q=Arijit%20Singh">Arijit Singh</a>
     </div>
 
+    <div class="side-user" id="sideUser" style="display:none">
+      <span class="side-ava" id="sideUserAva">?</span>
+      <span class="side-card-txt"><b id="sideUserMail">Signed in</b><small id="sideUserSub">Synced</small></span>
+      <button class="mini-btn" id="btnSignOut" type="button">Sign out</button>
+    </div>
     <a class="side-card" href="#/about">
       <span class="side-ava">K</span>
       <span class="side-card-txt"><b>Made by Krishna</b><small>About Vibeify</small></span>
@@ -717,6 +831,84 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   <div class="queue-body" id="queueBody"></div>
 </aside>
 
+<section class="np" id="np" aria-hidden="true" aria-label="Now playing">
+  <div class="np-bg" id="npBg"></div>
+  <div class="np-veil"></div>
+  <div class="np-inner">
+    <header class="np-top">
+      <button class="icon-btn" id="npClose" aria-label="Close now playing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="np-label">Now playing</span>
+      <button class="icon-btn" id="npQueue" aria-label="Open queue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </button>
+    </header>
+    <div class="np-art"><img id="npArt" alt=""></div>
+    <div class="np-meta">
+      <div class="np-title" id="npTitle">Nothing playing</div>
+      <div class="np-artist" id="npArtist">Pick a track to start</div>
+    </div>
+    <div class="np-seek">
+      <span id="npCur">0:00</span>
+      <input type="range" id="npSeek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      <span id="npDur">0:00</span>
+    </div>
+    <div class="np-controls">
+      <button class="icon-btn" id="npShuffle" aria-label="Shuffle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+      </button>
+      <button class="icon-btn" id="npPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.55.83L9 13v5.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1V11l9.45-5.33A1 1 0 0 1 20 5.5z"/></svg>
+      </button>
+      <button class="play-btn" id="npPlay" aria-label="Play">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.29 1.55.87l10.4-6.86a1 1 0 0 0 0-1.74L9.55 4.27A1 1 0 0 0 8 5.14z"/></svg>
+      </button>
+      <button class="icon-btn" id="npNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 5h-2v14h2zM4 5.5v13a1 1 0 0 0 1.55.83L15 13v5.5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-13a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1V11L5.55 5.17A1 1 0 0 0 4 5.5z"/></svg>
+      </button>
+      <button class="icon-btn" id="npRepeat" aria-label="Repeat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+    </div>
+    <div class="np-extra">
+      <button class="icon-btn like" id="npLike" aria-label="Like this track">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>
+      </button>
+      <span class="q-chip">HD</span>
+    </div>
+  </div>
+</section>
+
+<div class="auth" id="auth">
+  <form class="auth-card" id="authForm" autocomplete="on">
+    <div class="auth-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      </span>
+      <span class="brand-txt">Vibeify<small>feel the music</small></span>
+    </div>
+    <h2 id="authTitle">Create your Vibeify ID</h2>
+    <p class="sub" id="authSub">Sign up once and your likes, history and recommendations follow you on every device.</p>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-mode="signup">Sign up</button>
+      <button type="button" class="auth-tab" data-mode="signin">Sign in</button>
+    </div>
+    <div class="auth-msg" id="authMsg"></div>
+    <div class="field">
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="authPass">Password</label>
+      <input id="authPass" type="password" placeholder="At least 6 characters" autocomplete="current-password" required>
+    </div>
+    <button class="btn primary auth-submit" id="authSubmit" type="submit">Create ID</button>
+    <div class="auth-alt"><button type="button" id="authSkip">Continue without an account</button></div>
+    <div class="auth-foot" id="authFoot">Your data is saved to your own Vibeify account.<br>Guest mode keeps everything on this device only.</div>
+  </form>
+</div>
+
 <div class="toast" id="toast"></div>
 <audio id="audio" preload="metadata"></audio>
 
@@ -773,6 +965,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     heartFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
     alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'
   };
 
@@ -1109,6 +1302,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     if (i > -1) { state.liked.splice(i, 1); toast('Removed from Liked Songs'); }
     else { state.liked.unshift(song); toast('Added to Liked Songs'); }
     store('vibeify.liked', state.liked);
+    scheduleSave();
     syncLikeUI(song.id);
     pulseLike(song.id);
     if (location.hash.indexOf('#/liked') === 0) router();
@@ -1152,6 +1346,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     state.recent.unshift(song);
     if (state.recent.length > 12) state.recent.length = 12;
     store('vibeify.recent', state.recent);
+    scheduleSave();
   }
 
   async function resolveUrl(song) {
@@ -1219,6 +1414,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     var like = $('#pLike');
     like.classList.toggle('on', liked);
     like.innerHTML = liked ? ICONS.heartFill : ICONS.heart;
+    paintNP(song);
     if ('mediaSession' in navigator) {
       try {
         navigator.mediaSession.metadata = new window.MediaMetadata({
@@ -1233,6 +1429,12 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     $('#btnPlay').classList.toggle('is-playing', !!playing);
     $('#btnPlay').innerHTML = playing ? ICONS.pause : ICONS.play;
     $('#btnPlay').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    var npPlay = $('#npPlay');
+    if (npPlay) {
+      npPlay.classList.toggle('is-playing', !!playing);
+      npPlay.innerHTML = playing ? ICONS.pause : ICONS.play;
+      npPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    }
   }
 
   function markPlayingCards() {
@@ -1306,6 +1508,14 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     seek.style.setProperty('--p', pct + '%');
     $('#tCur').textContent = fmt(c);
     $('#tDur').textContent = fmt(d);
+    var nps = $('#npSeek');
+    if (nps) {
+      if (!nps.__dragging) nps.value = d ? Math.round((c / d) * 1000) : 0;
+      nps.style.setProperty('--p', pct + '%');
+    }
+    var npc = $('#npCur'), npd = $('#npDur');
+    if (npc) npc.textContent = fmt(c);
+    if (npd) npd.textContent = fmt(d);
   });
   audio.addEventListener('loadedmetadata', function () {
     $('#tDur').textContent = fmt(audio.duration);
@@ -1353,17 +1563,22 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     return a;
   }
 
-  /* Artists the listener actually plays — liked songs first, then recent plays. */
+  /* Artists the listener actually plays, weighted: a like counts double a play. */
   function seedArtists(limit) {
-    var out = [];
-    state.liked.concat(state.recent).forEach(function (song) {
+    var counts = {}, order = [];
+    function tally(song, weight) {
       String(song.artist || '').split(',').forEach(function (name) {
         name = name.trim();
         if (!name || name === 'Unknown artist') return;
-        if (out.indexOf(name) < 0) out.push(name);
+        if (counts[name] === undefined) { counts[name] = 0; order.push(name); }
+        counts[name] += weight;
       });
-    });
-    return out.slice(0, limit || 3);
+    }
+    state.liked.forEach(function (s) { tally(s, 2); });
+    state.recent.forEach(function (s) { tally(s, 1); });
+    return order.sort(function (a, b) {
+      return (counts[b] - counts[a]) || (order.indexOf(a) - order.indexOf(b));
+    }).slice(0, limit || 3);
   }
 
   /* Pull a few tracks per artist, de-duplicate and shuffle into one mix. */
@@ -1385,21 +1600,116 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   }
 
   /* A row that fills itself from a promise of songs. */
-  function promiseRow(title, sub, moreHref, loader, emptyMsg) {
+  function promiseRow(title, sub, moreHref, loader, emptyMsg, soft) {
     var sec = makeRow(title, sub, moreHref);
     view.appendChild(sec);
     loader().then(function (songs) {
-      if (!songs || !songs.length) { emptyRow(sec, emptyMsg || 'Nothing here yet'); return; }
+      if (!songs || !songs.length) {
+        if (soft) { sec.remove(); return; }
+        emptyRow(sec, emptyMsg || 'Nothing here yet');
+        return;
+      }
       fillCards($('.cards', sec), songs);
     }).catch(function (e) {
+      if (soft) { sec.remove(); return; }
       var cards = $('.cards', sec);
       if (cards) cards.innerHTML = errorBlock(e);
     });
     return sec;
   }
 
+
+  /* ---------- hero: rotating slides ---------- */
+  function goHero(hero, index) {
+    var slides = hero.__slides;
+    if (!slides || !slides.length) return;
+    hero.__i = (index + slides.length) % slides.length;
+    var s = slides[hero.__i];
+    hero.__cur = s;
+    hero.classList.add('swapping');
+    setTimeout(function () {
+      $('.hero-bg', hero).style.backgroundImage = 'url("' + s.image + '")';
+      $('#heroArt', hero).src = s.image;
+      $('.eyebrow', hero).textContent = s.eyebrow;
+      $('.hero-txt h1', hero).innerHTML = s.title;
+      $('.hero-txt p', hero).textContent = s.desc;
+      $('#heroPlay').innerHTML = ICONS.play + s.cta;
+      $$('.hero-dot', hero).forEach(function (d, k) { d.classList.toggle('on', k === hero.__i); });
+      hero.classList.remove('swapping');
+    }, 180);
+  }
+
+  function startHeroTimer(hero) {
+    clearInterval(window.__heroTimer);
+    window.__heroTimer = setInterval(function () {
+      if (!document.body.contains(hero)) { clearInterval(window.__heroTimer); return; }
+      if (hero.matches(':hover')) return;
+      goHero(hero, hero.__i + 1);
+    }, 8000);
+  }
+
+  function loadHeroSlides(hero) {
+    Promise.allSettled([
+      api('/api/search/songs', { query: HOME_ROWS[0].query, page: 0, limit: 14 }),
+      api('/api/search/playlists', { query: 'top 50', page: 0, limit: 8 }),
+      api('/api/search/albums', { query: 'new releases', page: 0, limit: 8 })
+    ]).then(function (res) {
+      var slides = [];
+      if (res[0].status === 'fulfilled') {
+        var songs = resultsOf(res[0].value).map(songFrom).filter(Boolean);
+        if (songs.length) {
+          slides.push({
+            eyebrow: 'Trending now',
+            title: 'Trending <em>right now</em>',
+            desc: 'Start with “' + songs[0].name + '” by ' + songs[0].artist + ' — then let the queue run.',
+            image: songs[0].image, cta: 'Play trending', songs: songs
+          });
+        }
+      }
+      if (res[1].status === 'fulfilled') {
+        var lists = resultsOf(res[1].value).map(playlistFrom).filter(Boolean);
+        if (lists.length) {
+          var p = lists[0];
+          slides.push({
+            eyebrow: 'Playlist spotlight', title: esc(p.name),
+            desc: p.description || 'A playlist worth your evening.',
+            image: p.image, cta: 'Open playlist', href: '#/playlist/' + p.id
+          });
+        }
+      }
+      if (res[2].status === 'fulfilled') {
+        var albums = resultsOf(res[2].value).map(albumFrom).filter(Boolean);
+        if (albums.length) {
+          var a = albums[0];
+          slides.push({
+            eyebrow: 'New album', title: esc(a.name),
+            desc: (a.artist ? a.artist + ' · ' : '') + 'Fresh release, straight from the studio.',
+            image: a.image, cta: 'View album', href: '#/album/' + a.id
+          });
+        }
+      }
+      if (!slides.length) return;
+      hero.__slides = slides;
+      var dots = $('#heroDots', hero);
+      if (dots) {
+        dots.innerHTML = slides.map(function (sl, i) {
+          return '<button type="button" class="hero-dot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Featured ' + (i + 1) + '"></button>';
+        }).join('');
+        dots.addEventListener('click', function (e) {
+          var b = e.target.closest('.hero-dot');
+          if (!b) return;
+          goHero(hero, Number(b.dataset.i));
+          startHeroTimer(hero);
+        });
+      }
+      goHero(hero, 0);
+      startHeroTimer(hero);
+    });
+  }
+
   async function renderHome() {
     setNav('home');
+    clearInterval(window.__heroTimer);
     view.innerHTML = '';
 
     /* hero */
@@ -1418,16 +1728,20 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       '<button class="btn primary" id="heroPlay">' + ICONS.play + 'Play trending</button>' +
       '<button class="btn ghost" id="heroSearch">Search music</button></div>' +
       '<div class="hero-chips"><span class="chip">HD audio</span><span class="chip">Bollywood</span><span class="chip">Punjabi</span><span class="chip">English</span><span class="chip">Indie</span></div>' +
+      '<div class="hero-dots" id="heroDots"></div>' +
       '</div>' +
       '<div class="hero-art"><img id="heroArt" alt="" src="' + PH + '"></div>';
     view.appendChild(hero);
 
     $('#heroSearch').addEventListener('click', function () { $('#searchInput').focus(); location.hash = '#/search'; });
     $('#heroPlay').addEventListener('click', function () {
-      var songs = hero.__songs;
-      if (songs && songs.length) playList(songs, 0);
-      else toast('Still loading…');
+      var slide = hero.__cur;
+      if (!slide) { toast('Still loading…'); return; }
+      if (slide.href) { location.hash = slide.href; return; }
+      if (slide.songs && slide.songs.length) playList(slide.songs, 0);
     });
+
+    loadHeroSlides(hero);
 
     /* personalised rows */
     var seeds = seedArtists(3);
@@ -1441,6 +1755,17 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
           return api('/api/search/songs', { query: seeds[0], page: 0, limit: 12 })
             .then(function (j) { return resultsOf(j).map(songFrom).filter(Boolean); });
         }, 'No tracks found');
+
+      var lastPlayed = state.recent[0];
+      if (lastPlayed && lastPlayed.id) {
+        promiseRow('More like “' + lastPlayed.name + '”', 'Same vibe, picked for you', null, function () {
+          return api('/api/songs/' + encodeURIComponent(lastPlayed.id) + '/suggestions', { limit: 12 })
+            .then(function (j) {
+              var list = (j && j.data) ? (Array.isArray(j.data) ? j.data : [j.data]) : [];
+              return list.map(songFrom).filter(Boolean).filter(function (x) { return x.id !== lastPlayed.id; });
+            });
+        }, 'Nothing similar right now', true);
+      }
     } else {
       promiseRow('Fresh finds', 'A good place to start', '#/search?q=' + encodeURIComponent('new music'),
         function () {
@@ -1461,11 +1786,6 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     api('/api/search/songs', { query: HOME_ROWS[0].query, page: 0, limit: 14 }).then(function (j) {
       var songs = resultsOf(j).map(songFrom).filter(Boolean);
       if (!songs.length) { emptyRow(trendSec, 'No tracks found'); return; }
-      hero.__songs = songs;
-      $('.hero-bg', hero).style.backgroundImage = 'url("' + songs[0].image + '")';
-      $('#heroArt').src = songs[0].image;
-      $('.hero-txt h1', hero).innerHTML = 'Trending <em>right now</em>';
-      $('.hero-txt p', hero).textContent = 'Tap play to start with “' + songs[0].name + '” by ' + songs[0].artist + ' — then keep the queue going.';
       fillCards($('.cards', trendSec), songs);
     }).catch(function (e) {
       emptyRow(trendSec, '');
@@ -1737,6 +2057,8 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       state.shuffle = true; $('#btnShuffle').classList.add('on');
       playList(songs, Math.floor(Math.random() * songs.length));
     });
+    var detailEl = $('.detail', view);
+    if (detailEl) detailEl.style.setProperty('--glow', 'url("' + image + '")');
     var list = $('#collectionTracks');
     if (songs.length) bindTrackList(list, songs);
     syncAllLikeUI();
@@ -1796,6 +2118,8 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       state.shuffle = true; $('#btnShuffle').classList.add('on');
       playList(topSongs, Math.floor(Math.random() * topSongs.length));
     });
+    var artistDetail = $('.detail', view);
+    if (artistDetail) artistDetail.style.setProperty('--glow', 'url("' + image + '")');
     if (topSongs.length) bindTrackList($('#artistTracks'), topSongs);
     if (albums.length) bindTileCards($('#artistAlbums'), albums, 'album', function (aid) { location.hash = '#/album/' + aid; });
     if (singles.length) fillCards($('#artistSingles'), singles);
@@ -1818,6 +2142,8 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
           '<p>Hi, I\'m Krishna — the person behind Vibeify. I build things for the web and spend far too long nudging spacing, shadows and type until they feel right. Vibeify started as a small experiment: one HTML file, no clutter, just music that looks as good as it sounds. The player, the gradients, the little animations — every detail here was shaped by hand.</p></div>' +
         '</div><div class="tagrow"><span class="chip">Design</span><span class="chip">Front-end</span><span class="chip">Music nerd</span></div></div>' +
 
+        '<div class="acard wide" id="accountCard"></div>' +
+
         '<div class="acard"><h3>' + ICONS.note + 'What is Vibeify</h3>' +
         '<p>A dark, distraction-free player for songs, albums, artists and playlists. It runs entirely in one HTML file — no sign-up, no install, no tracking. Open it, hit play, and let the queue run.</p></div>' +
 
@@ -1837,6 +2163,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
         '<div class="acard wide"><h3>' + ICONS.alert + 'A small note</h3>' +
         '<p>Vibeify is an unofficial, personal project — not affiliated with, endorsed by or sponsored by JioSaavn. All songs, artwork and metadata belong to their respective owners. Please support the artists by listening on official platforms. Built with care by Krishna · v1.0 · one HTML file, vanilla JavaScript.</p></div>' +
       '</div>';
+    paintAccount();
   }
 
   /* ---------- Liked ---------- */
@@ -1957,6 +2284,90 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     if (audio.duration) audio.currentTime = (Number(this.value) / 1000) * audio.duration;
   });
 
+  /* ---------- now playing sheet ---------- */
+  var npEl = $('#np');
+
+  function paintNP(song) {
+    if (!npEl || !song) return;
+    var art = $('#npArt');
+    art.onerror = function () { this.onerror = null; this.src = PH; };
+    art.src = song.image;
+    $('#npTitle').textContent = song.name;
+    $('#npArtist').textContent = song.artist;
+    $('#npBg').style.backgroundImage = 'url("' + song.image + '")';
+    var liked = isLiked(song.id);
+    var like = $('#npLike');
+    like.classList.toggle('on', liked);
+    like.innerHTML = liked ? ICONS.heartFill : ICONS.heart;
+    syncNPToggles();
+  }
+
+  function syncNPToggles() {
+    $('#npShuffle').classList.toggle('on', $('#btnShuffle').classList.contains('on'));
+    $('#npRepeat').classList.toggle('on', $('#btnRepeat').classList.contains('on'));
+  }
+
+  function openNP() {
+    if (!current) { toast('Pick a track to start'); return; }
+    paintNP(current);
+    npEl.classList.add('open');
+    npEl.setAttribute('aria-hidden', 'false');
+  }
+  function closeNP() {
+    npEl.classList.remove('open');
+    npEl.setAttribute('aria-hidden', 'true');
+    npEl.style.transform = '';
+  }
+  function npOpen() { return npEl.classList.contains('open'); }
+
+  $('#npClose').addEventListener('click', closeNP);
+  $('#npQueue').addEventListener('click', function () { closeNP(); toggleQueue(true); });
+  $('#npPlay').addEventListener('click', function () { $('#btnPlay').click(); });
+  $('#npPrev').addEventListener('click', prev);
+  $('#npNext').addEventListener('click', function () { next(false); });
+  $('#npShuffle').addEventListener('click', function () { $('#btnShuffle').click(); syncNPToggles(); });
+  $('#npRepeat').addEventListener('click', function () { $('#btnRepeat').click(); syncNPToggles(); });
+  $('#npLike').addEventListener('click', function () { if (current) toggleLike(current); });
+  $('#npSeek').addEventListener('input', function () {
+    this.__dragging = true;
+    this.style.setProperty('--p', (Number(this.value) / 10) + '%');
+    if (audio.duration) $('#npCur').textContent = fmt((Number(this.value) / 1000) * audio.duration);
+  });
+  $('#npSeek').addEventListener('change', function () {
+    this.__dragging = false;
+    if (audio.duration) audio.currentTime = (Number(this.value) / 1000) * audio.duration;
+  });
+
+  /* open from the player bar */
+  $$('.p-left').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('#pLike')) return;
+      openNP();
+    });
+  });
+  $('#pArtImg').style.cursor = 'pointer';
+  $('#pTitle').style.cursor = 'pointer';
+  $('#pArtist').style.cursor = 'pointer';
+
+  /* swipe down to close */
+  var npStartY = null;
+  npEl.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1 || e.target.closest('input')) return;
+    npStartY = e.touches[0].clientY;
+  }, { passive: true });
+  npEl.addEventListener('touchmove', function (e) {
+    if (npStartY == null) return;
+    var dy = e.touches[0].clientY - npStartY;
+    if (dy > 0) npEl.style.transform = 'translateY(' + dy + 'px)';
+  }, { passive: true });
+  npEl.addEventListener('touchend', function (e) {
+    if (npStartY == null) return;
+    var dy = e.changedTouches[0].clientY - npStartY;
+    npEl.style.transform = '';
+    if (dy > 90) closeNP();
+    npStartY = null;
+  });
+
   function toggleQueue(force) {
     var q = $('#queuePanel');
     var open = typeof force === 'boolean' ? force : !q.classList.contains('open');
@@ -1980,6 +2391,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       if (e.key === 'Escape') e.target.blur();
       return;
     }
+    if (e.key === 'Escape' && npOpen()) { closeNP(); return; }
     if (e.key === '/') { e.preventDefault(); $('#searchInput').focus(); }
     else if (e.key === ' ') { e.preventDefault(); $('#btnPlay').click(); }
     else if (e.key === 'ArrowRight' && e.shiftKey) { next(false); }
@@ -1997,6 +2409,233 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 
   window.addEventListener('hashchange', router);
 
+/* ======================================================================
+     Accounts (Firebase Auth + Firestore) — one saved profile per user
+     ====================================================================== */
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAMMjgDRFFz3v2kPNR_5jX8ccpSYYWKPAE",
+    authDomain: "vibeify-musix.firebaseapp.com",
+    projectId: "vibeify-musix",
+    storageBucket: "vibeify-musix.firebasestorage.app",
+    messagingSenderId: "133971192757",
+    appId: "1:133971192757:web:872f1ad19c37984f7107fc"
+  };
+  var FB_VERSIONS = ['11.6.0', '11.0.0', '10.14.1', '10.12.2'];
+  var fb = { app: null, auth: null, db: null, mods: null, ready: false, user: null, saveTimer: null };
+  var authEl = $('#auth'), authMsgEl = $('#authMsg'), authMode = 'signup';
+
+  async function loadFirebase() {
+    for (var i = 0; i < FB_VERSIONS.length; i++) {
+      var base = 'https://www.gstatic.com/firebasejs/' + FB_VERSIONS[i] + '/';
+      try {
+        var appMod = await import(base + 'firebase-app.js');
+        var authMod = await import(base + 'firebase-auth.js');
+        var dbMod = await import(base + 'firebase-firestore.js');
+        fb.mods = { app: appMod, auth: authMod, db: dbMod };
+        fb.app = appMod.initializeApp(FIREBASE_CONFIG);
+        fb.auth = authMod.getAuth(fb.app);
+        fb.db = dbMod.getFirestore(fb.app);
+        fb.ready = true;
+        return true;
+      } catch (e) { /* try the next version */ }
+    }
+    return false;
+  }
+
+  function authShow() {
+    authClear();
+    var p = $('#authPass');
+    if (p) p.value = '';
+    authEl.classList.add('show');
+  }
+  function authHide() { authEl.classList.remove('show'); }
+  function authNote(text, kind) {
+    authMsgEl.textContent = text;
+    authMsgEl.className = 'auth-msg show ' + (kind === 'ok' ? 'ok' : 'err');
+  }
+  function authClear() { authMsgEl.className = 'auth-msg'; authMsgEl.textContent = ''; }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    $$('.auth-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.mode === mode); });
+    $('#authTitle').textContent = mode === 'signup' ? 'Create your Vibeify ID' : 'Welcome back';
+    $('#authSub').textContent = mode === 'signup'
+      ? 'Sign up once and your likes, history and recommendations follow you on every device.'
+      : 'Sign in with the email and password you used to create your Vibeify ID.';
+    $('#authSubmit').textContent = mode === 'signup' ? 'Create ID' : 'Sign in';
+    $('#authPass').setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+    authClear();
+  }
+
+  function authErrorText(err) {
+    var code = (err && err.code) || '';
+    var map = {
+      'auth/email-already-in-use': 'That email already has an account — switch to Sign in.',
+      'auth/invalid-email': 'That email address looks invalid.',
+      'auth/weak-password': 'Password should be at least 6 characters.',
+      'auth/missing-password': 'Please enter a password.',
+      'auth/wrong-password': 'Wrong password — try again.',
+      'auth/user-not-found': 'No account with that email — sign up first.',
+      'auth/invalid-credential': 'Email or password is incorrect.',
+      'auth/invalid-login-credentials': 'Email or password is incorrect.',
+      'auth/too-many-requests': 'Too many attempts. Wait a minute and try again.',
+      'auth/network-request-failed': 'Network problem — check your connection.',
+      'auth/operation-not-allowed': 'Email/Password sign-in is disabled in your Firebase project. Enable it under Authentication → Sign-in method.',
+      'auth/unauthorized-domain': 'This domain is not authorised in Firebase Authentication → Settings → Authorized domains.',
+      'permission-denied': 'Firestore blocked this request — check your security rules.',
+      'unavailable': 'Firebase is unreachable right now. Your data is still saved on this device.'
+    };
+    return map[code] || (err && err.message) || 'Something went wrong. Please try again.';
+  }
+
+  async function handleUser(user) {
+    fb.user = user || null;
+    if (!fb.user) { paintAccount(); if (!store('vibeify.guest')) authShow(); return; }
+    store('vibeify.guest', 0);
+    authHide();
+    await loadUserData(fb.user.uid);
+    paintAccount();
+  }
+
+  async function loadUserData(uid) {
+    try {
+      var ref = fb.mods.db.doc(fb.db, 'users', uid);
+      var snap = await fb.mods.db.getDoc(ref);
+      if (snap.exists()) {
+        var d = snap.data() || {};
+        if (Array.isArray(d.liked)) state.liked = d.liked.filter(function (x) { return x && x.id; });
+        if (Array.isArray(d.recent)) state.recent = d.recent.filter(function (x) { return x && x.id; });
+      } else {
+        await saveUserData();
+      }
+      store('vibeify.liked', state.liked);
+      store('vibeify.recent', state.recent);
+      var h = location.hash || '#/home';
+      if (h === '#/home' || h.indexOf('#/liked') === 0) router();
+      paintAccount();
+    } catch (e) {
+      console.warn('Vibeify: could not load saved data', e);
+      authNote(authErrorText(e));
+    }
+  }
+
+  async function saveUserData() {
+    if (!fb.ready || !fb.user) return;
+    try {
+      await fb.mods.db.setDoc(fb.mods.db.doc(fb.db, 'users', fb.user.uid), {
+        email: fb.user.email || '',
+        liked: state.liked.slice(0, 300),
+        recent: state.recent.slice(0, 24),
+        updatedAt: fb.mods.db.serverTimestamp()
+      }, { merge: true });
+    } catch (e) {
+      console.warn('Vibeify: save failed', e);
+    }
+  }
+
+  function scheduleSave() {
+    if (!fb.ready || !fb.user) return;
+    clearTimeout(fb.saveTimer);
+    fb.saveTimer = setTimeout(saveUserData, 900);
+  }
+
+  function signOut() {
+    if (fb.ready) { fb.mods.auth.signOut(fb.auth).catch(function () {}); }
+    toast('Signed out');
+  }
+
+  function paintAccount() {
+    var chip = $('#sideUser');
+    if (chip) {
+      if (fb.user) {
+        chip.style.display = 'flex';
+        $('#sideUserAva').textContent = (fb.user.email || 'U').charAt(0).toUpperCase();
+        $('#sideUserMail').textContent = fb.user.email || 'Signed in';
+        $('#sideUserSub').textContent = 'Synced to your ID';
+      } else {
+        chip.style.display = 'none';
+      }
+    }
+    var card = $('#accountCard');
+    if (!card) return;
+    if (fb.user) {
+      card.innerHTML = '<h3>' + ICONS.user + 'Your account</h3>' +
+        '<div class="acc-row"><span class="side-ava">' + esc((fb.user.email || 'U').charAt(0).toUpperCase()) + '</span>' +
+        '<div><div class="acc-mail">' + esc(fb.user.email || 'Signed in') + '</div>' +
+        '<div class="acc-sub">' + plural(state.liked.length, 'liked song') + ' · saved to your Vibeify ID</div></div>' +
+        '<button class="btn ghost sm" id="accOut" style="margin-left:auto">Sign out</button></div>' +
+        '<p style="margin-top:14px">Likes and recent plays sync to every device you sign in on.</p>';
+      var out = $('#accOut', card);
+      if (out) out.addEventListener('click', signOut);
+    } else {
+      card.innerHTML = '<h3>' + ICONS.user + 'Your account</h3>' +
+        '<p>You are browsing as a guest — likes and history stay on this device. Create a Vibeify ID to keep them everywhere.</p>' +
+        '<p style="margin-top:14px"><button class="btn primary sm" id="accIn">Create / sign in</button></p>';
+      var inn = $('#accIn', card);
+      if (inn) inn.addEventListener('click', authShow);
+    }
+  }
+
+  $$('.auth-tab').forEach(function (t) {
+    t.addEventListener('click', function () { setAuthMode(t.dataset.mode); });
+  });
+
+  $('#authForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!fb.ready) {
+      authNote('Sign-in is unavailable right now — you can continue without an account.');
+      return;
+    }
+    var email = $('#authEmail').value.trim();
+    var pass = $('#authPass').value;
+    if (!email || !pass) { authNote('Enter both email and password.'); return; }
+    var btn = $('#authSubmit');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="auth-spin"></span>';
+    authClear();
+    try {
+      if (authMode === 'signup') {
+        await fb.mods.auth.createUserWithEmailAndPassword(fb.auth, email, pass);
+      } else {
+        await fb.mods.auth.signInWithEmailAndPassword(fb.auth, email, pass);
+      }
+    } catch (err) {
+      authNote(authErrorText(err));
+    }
+    btn.disabled = false;
+    btn.textContent = authMode === 'signup' ? 'Create ID' : 'Sign in';
+  });
+
+  $('#authSkip').addEventListener('click', function () {
+    store('vibeify.guest', 1);
+    authHide();
+    toast('Guest mode — data stays on this device');
+  });
+
+  $('#btnSignOut').addEventListener('click', signOut);
+
+  async function initAuth() {
+    if (!store('vibeify.guest')) authShow();
+    var submit = $('#authSubmit');
+    submit.disabled = true;
+    submit.innerHTML = '<span class="auth-spin"></span>';
+    var ok = await loadFirebase();
+    if (ok) {
+      submit.disabled = false;
+      submit.textContent = authMode === 'signup' ? 'Create ID' : 'Sign in';
+    }
+    if (!ok) {
+      if (!store('vibeify.guest')) authShow();
+      $('#authSubmit').disabled = true;
+      $('#authFoot').innerHTML = 'Cloud sync could not load — you can still use Vibeify as a guest.<br>Everything is saved on this device.';
+      submit.textContent = 'Unavailable';
+      authNote('Firebase could not be reached. Continue without an account to use the app.');
+      return;
+    }
+    fb.mods.auth.onAuthStateChanged(fb.auth, handleUser);
+    setTimeout(function () { if (!fb.user && !store('vibeify.guest')) authShow(); }, 2600);
+  }
+
   /* boot */
   audio.volume = 0.9;
   $('#pArtImg').src = PH;
@@ -2004,6 +2643,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   renderQueue();
   paintPlayIcon(false);
   router();
+  initAuth();
 })();
 </script>
 </body>
