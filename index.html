@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#05050a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vibeify">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Vibeify — feel the music</title>
 <meta name="description" content="Vibeify — stream trending songs, albums, artists and playlists in a beautiful dark music player.">
 <link rel="icon" type="image/webp" href="data:image/webp;base64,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">
@@ -100,6 +106,16 @@ em{font-style:normal}
 .splash-bar{width:min(56vw,200px);height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .splash-bar i{display:block;height:100%;width:45%;border-radius:99px;background:var(--grad);animation:splashLoad 1.3s ease-in-out infinite}
 @keyframes splashLoad{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+
+.side-dl{display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 12px;border-radius:13px;
+  font-size:12.5px;font-weight:700;color:var(--txt);text-decoration:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:.2s}
+.side-dl svg{width:16px;height:16px;color:var(--brand2);flex:none}
+.side-dl small{margin-left:auto;font-size:9px;letter-spacing:1.2px;font-weight:800;color:var(--dim);
+  padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.08)}
+.side-dl:hover{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 
 /* ---------------- layout ---------------- */
 .app{position:relative;z-index:1;display:grid;grid-template-columns:262px 1fr;height:100dvh}
@@ -498,6 +514,17 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .auth-card h2{font-size:25px;font-weight:800;letter-spacing:-1px;margin:0 0 8px}
 .auth-card .sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 22px}
+.auth-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;margin-bottom:14px;
+  border-radius:999px;background:#fff;color:#111318;font-weight:700;font-size:14px;transition:.2s;
+  box-shadow:0 12px 28px -16px rgba(0,0,0,.95),inset 0 -1px 0 rgba(0,0,0,.08)}
+.auth-google:hover{transform:translateY(-1px);box-shadow:0 18px 36px -18px rgba(0,0,0,1)}
+.auth-google:active{transform:scale(.98)}
+.auth-google svg{width:18px;height:18px;flex:none}
+.auth-or{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:var(--dim);font-size:10px;font-weight:800;letter-spacing:1.6px}
+.auth-or::before,.auth-or::after{content:'';height:1px;flex:1;background:var(--line)}
+.yt-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.6px;
+  color:#fff;padding:4px 9px;border-radius:7px;background:rgba(255,0,0,.85)}
+.yt-badge svg{width:12px;height:12px}
 .auth-tabs{display:flex;gap:8px;margin-bottom:18px}
 .auth-tab{flex:1;padding:10px;border-radius:12px;font-size:13px;font-weight:700;color:var(--muted);
   background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:.2s}
@@ -984,6 +1011,15 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       <div id="setAccount"></div>
     </section>
     <section class="set-sec">
+      <h4>App</h4>
+      <button class="set-link" id="installBtn" type="button" style="width:100%;text-align:left;display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Install on this device
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <p class="set-note">Adds Vibeify to your home screen and opens it full-screen.</p>
+    </section>
+    <section class="set-sec">
       <h4>More</h4>
       <a class="set-link" href="#/about" id="settingsAbout">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -1002,6 +1038,11 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     </div>
     <h2 id="authTitle">Create your Vibeify ID</h2>
     <p class="sub" id="authSub">Sign up once and your likes, history and recommendations follow you on every device.</p>
+    <button class="auth-google" id="authGoogle" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div class="auth-or">OR</div>
     <div class="auth-tabs">
       <button type="button" class="auth-tab active" data-mode="signup">Sign up</button>
       <button type="button" class="auth-tab" data-mode="signin">Sign in</button>
@@ -1176,6 +1217,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       id: o.id,
       name: o.name || o.title || 'Unknown track',
       artist: names.join(', ') || 'Unknown artist',
+      artistId: (o.artists && o.artists.primary && o.artists.primary[0] && o.artists.primary[0].id) || null,
       album: (typeof o.album === 'string' ? o.album : (o.album && o.album.name)) || '',
       albumId: (o.album && o.album.id) || null,
       image: pickImg(o.image),
@@ -1240,9 +1282,9 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     idx: -1,
     shuffle: false,
     repeat: 'off',
-    liked: store('vibeify.liked') || [],
-    recent: store('vibeify.recent') || [],
-    completed: store('vibeify.completed') || [],
+    liked: stripUrls(store('vibeify.liked')),
+    recent: stripUrls(store('vibeify.recent')),
+    completed: stripUrls(store('vibeify.completed')),
     searchTab: 'all',
     searchData: null,
     searchQuery: ''
@@ -1414,7 +1456,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   function toggleLike(song) {
     var i = state.liked.findIndex(function (s) { return s.id === song.id; });
     if (i > -1) { state.liked.splice(i, 1); toast('Removed from Liked Songs'); }
-    else { state.liked.unshift(song); toast('Added to Liked Songs'); }
+    else { state.liked.unshift(slim(song)); toast('Added to Liked Songs'); }
     store('vibeify.liked', state.liked);
     scheduleSave();
     syncLikeUI(song.id);
@@ -1458,7 +1500,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   function markCompleted(song) {
     if (!song || !song.id) return;
     state.completed = state.completed.filter(function (x) { return x.id !== song.id; });
-    state.completed.unshift({ id: song.id, name: song.name, artist: song.artist, image: song.image });
+    state.completed.unshift(slim(song));
     if (state.completed.length > 40) state.completed.length = 40;
     store('vibeify.completed', state.completed);
     scheduleSave();
@@ -1469,39 +1511,94 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     if (audio.duration && audio.currentTime / audio.duration >= 0.85) markCompleted(song);
   }
 
+  function slim(song) {
+    return {
+      id: song.id, name: song.name, artist: song.artist, artistId: song.artistId || null,
+      album: song.album || '', albumId: song.albumId || null, image: song.image, duration: song.duration || 0,
+      language: song.language || '', year: song.year || ''
+    };
+  }
+  function stripUrls(list) {
+    return (list || []).map(function (x) {
+      if (!x || !x.id) return null;
+      var c = Object.assign({}, x);
+      delete c.url;
+      return c;
+    }).filter(Boolean);
+  }
+
   function pushRecent(song) {
     state.recent = state.recent.filter(function (s) { return s.id !== song.id; });
-    state.recent.unshift(song);
+    state.recent.unshift(slim(song));
     if (state.recent.length > 12) state.recent.length = 12;
     store('vibeify.recent', state.recent);
     scheduleSave();
   }
 
+  var urlCache = {};
+  function fixUrl(u) {
+    if (!u) return null;
+    if (u.indexOf('//') === 0) u = 'https:' + u;
+    if (u.indexOf('http://') === 0) u = 'https://' + u.slice(7);
+    return u;
+  }
+
   async function resolveUrl(song) {
-    if (song.url) return song.url;
+    if (!song || !song.id) return null;
+    if (urlCache[song.id]) { song.url = urlCache[song.id]; return song.url; }
+    if (song.url) {
+      song.url = fixUrl(song.url);
+      urlCache[song.id] = song.url;
+      return song.url;
+    }
     try {
       var j = await api('/api/songs/' + encodeURIComponent(song.id));
       var arr = j && j.data ? (Array.isArray(j.data) ? j.data : [j.data]) : [];
       var full = songFrom(arr[0]);
       if (full && full.url) {
-        song.url = full.url;
+        song.url = fixUrl(full.url);
+        urlCache[song.id] = song.url;
         if (!song.duration) song.duration = full.duration;
         return song.url;
       }
     } catch (e) { /* fall through to /stream */ }
     try {
-      var s = await api('/api/stream/' + encodeURIComponent(song.id));
-      var u = s && (s.url || (s.data && s.data.url));
-      if (u) { song.url = u; return u; }
+      var st = await api('/api/stream/' + encodeURIComponent(song.id));
+      var u = st && (st.url || (st.data && st.data.url));
+      if (u) {
+        song.url = fixUrl(u);
+        urlCache[song.id] = song.url;
+        return song.url;
+      }
     } catch (e2) { /* give up below */ }
     return null;
   }
+
 
   function playList(list, index) {
     state.queue = list.map(function (s) { return Object.assign({}, s); });
     state.idx = Math.max(0, Math.min(index || 0, state.queue.length - 1));
     renderQueue();
     loadCurrent();
+  }
+
+  var failStreak = 0;
+
+  function handleTrackFail(song) {
+    setLoading(false);
+    failStreak++;
+    if (failStreak <= 3 && state.queue.length > 1) {
+      toast('“' + (song && song.name ? song.name : 'Track') + '” play nahi hua — next');
+      next(true, true);
+    } else {
+      failStreak = 0;
+      toast('Yeh track play nahi ho paya');
+    }
+  }
+
+  function prefetchNext() {
+    var nxt = state.queue[state.idx + 1];
+    if (nxt && !nxt.url && !urlCache[nxt.id]) resolveUrl(nxt).catch(function () {});
   }
 
   async function loadCurrent() {
@@ -1512,22 +1609,22 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     paintNowPlaying(song);
     setLoading(true);
     var url = await resolveUrl(song);
-    if (!url) {
-      setLoading(false);
-      toast('This track could not be streamed');
-      return;
-    }
+    if (!url) { handleTrackFail(song); return; }
     audio.src = url;
     try {
       await audio.play();
+      failStreak = 0;
       pushRecent(song);
+      prefetchNext();
     } catch (err) {
       setLoading(false);
-      toast('Tap play to start the audio');
+      if (err && err.name === 'NotAllowedError') toast('Tap play to start the audio');
+      else handleTrackFail(song);
     }
     renderQueue();
     markPlayingCards();
   }
+
 
   function setLoading(on) {
     var b = $('#btnPlay');
@@ -1581,9 +1678,9 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     });
   }
 
-  function next(auto) {
+  function next(auto, force) {
     if (!state.queue.length) return;
-    if (state.repeat === 'one' && auto) { audio.currentTime = 0; audio.play(); return; }
+    if (state.repeat === 'one' && auto && !force) { audio.currentTime = 0; audio.play(); return; }
     if (state.shuffle && state.queue.length > 1) {
       var n = state.idx;
       while (n === state.idx) n = Math.floor(Math.random() * state.queue.length);
@@ -1597,6 +1694,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     }
     loadCurrent();
   }
+
 
   function prev() {
     if (!state.queue.length) return;
@@ -1625,8 +1723,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   audio.addEventListener('ended', function () { markCompleted(current); next(true); });
   audio.addEventListener('error', function () {
     if (!audio.src) return;
-    setLoading(false);
-    toast('Could not play this track');
+    handleTrackFail(current);
   });
   audio.addEventListener('timeupdate', function () {
     var d = audio.duration || 0, c = audio.currentTime || 0;
@@ -1730,7 +1827,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   function dailyKey() { return new Date().toISOString().slice(0, 10); }
   function dayLabel() {
     try {
-      return 'today · ' + new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      return new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
     } catch (e) { return 'today'; }
   }
   function mulberry32(a) {
@@ -1754,17 +1851,23 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   function trendQuery() { return TREND_QUERIES[dayNum() % TREND_QUERIES.length]; }
 
   /* One mix per day: same picks all day, new picks tomorrow. */
-  async function dailyMix(seeds) {
+async function dailyMix(seeds, ids) {
     var key = 'vibeify.daily.' + dailyKey();
     var cached = store(key);
     if (Array.isArray(cached) && cached.length) return cached;
-    var names = (seeds && seeds.length) ? seeds : ['Arijit Singh', 'Ed Sheeran', 'Diljit Dosanjh', 'A. R. Rahman'];
-    var pool = await artistMix(names, 8, 40);
+    var pool = [];
+    var topIds = (ids && ids.length) ? ids : seedArtistIds(3);
+    if (topIds.length) pool = await artistTopSongs(topIds, 40);
+    if (!pool.length) {
+      var names = (seeds && seeds.length) ? seeds : ['Arijit Singh', 'Ed Sheeran', 'Diljit Dosanjh', 'A. R. Rahman'];
+      pool = await artistMix(names, 8, 40);
+    }
     if (!pool.length) return [];
     var pick = seededShuffle(pool, dayNum() + (fb.user ? 7 : 3)).slice(0, 14);
     store(key, pick);
     return pick;
   }
+
 
   /* Pull a few tracks per artist, de-duplicate and shuffle into one mix. */
   function artistMix(names, per, total) {
@@ -1784,7 +1887,85 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     });
   }
 
+/* ---------- curated / personalised row builders ---------- */
+  function setRowMore(sec, href) {
+    var head = $('.row-head', sec);
+    if (!head || $('.more', head)) return;
+    var actions = $('.row-actions', head);
+    if (!actions) return;
+    var a = document.createElement('a');
+    a.className = 'more';
+    a.href = href;
+    a.innerHTML = 'See all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+    actions.appendChild(a);
+  }
+
+  /* Real playlist songs — this is what makes rows feel curated. */
+async function discoverRow(title, sub, query, pick) {
+    var sec = makeRow(title, sub);
+    view.appendChild(sec);
+    try {
+      var j = await api('/api/search/playlists', { query: query, page: 0, limit: 8 });
+      var lists = resultsOf(j).map(playlistFrom).filter(Boolean);
+      var pool = [], poolSeen = {}, linkFor = null;
+      var tries = Math.min(lists.length, 3);
+      for (var i = 0; i < tries; i++) {
+        var p = lists[((pick || 0) + i) % lists.length];
+        var d = await api('/api/playlists', { id: p.id, limit: 25 });
+        var songs = ((d && d.data && d.data.songs) || []).map(songFrom).filter(Boolean);
+        songs.forEach(function (x) {
+          if (!x || shownIds[x.id] || poolSeen[x.id]) return;
+          poolSeen[x.id] = 1;
+          pool.push(x);
+          if (!linkFor) linkFor = p.id;
+        });
+        if (pool.length >= 9) break;
+      }
+      if (pool.length >= 4) {
+        pool.forEach(function (x) { shownIds[x.id] = 1; });
+        if (linkFor) setRowMore(sec, '#/playlist/' + linkFor);
+        fillCards($('.cards', sec), pool.slice(0, 14));
+        return;
+      }
+      var js = await api('/api/search/songs', { query: query, page: 0, limit: 14 });
+      var fallback = resultsOf(js).map(songFrom).filter(Boolean)
+        .filter(function (x) { return x && !shownIds[x.id]; });
+      if (fallback.length < 4) { if (sec.parentNode) sec.remove(); return; }
+      fallback.forEach(function (x) { shownIds[x.id] = 1; });
+      fillCards($('.cards', sec), fallback);
+    } catch (e) {
+      if (sec.parentNode) sec.remove();
+    }
+  }
+
+
+  function seedArtistIds(limit) {
+    var out = [];
+    state.liked.concat(state.completed, state.recent).forEach(function (x) {
+      if (x && x.artistId && out.indexOf(x.artistId) < 0) out.push(x.artistId);
+    });
+    return out.slice(0, limit || 3);
+  }
+
+  /* An artist's actual popular songs — far better than a text search. */
+  async function artistTopSongs(ids, total) {
+    var res = await Promise.allSettled(ids.map(function (id) {
+      return api('/api/artists', { id: id, songCount: 12, albumCount: 1 });
+    }));
+    var songs = [], seen = {};
+    res.forEach(function (r) {
+      if (r.status !== 'fulfilled') return;
+      var d = r.value && r.value.data;
+      ((d && d.topSongs) || []).map(songFrom).filter(Boolean).forEach(function (x) {
+        if (!seen[x.id]) { seen[x.id] = 1; songs.push(x); }
+      });
+    });
+    return songs.slice(0, total || 14);
+  }
+
   /* A row that fills itself from a promise of songs. */
+  var shownIds = {};
+
   function promiseRow(title, sub, moreHref, loader, emptyMsg, soft) {
     var sec = makeRow(title, sub, moreHref);
     view.appendChild(sec);
@@ -1794,6 +1975,9 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
         emptyRow(sec, emptyMsg || 'Nothing here yet');
         return;
       }
+      var fresh = songs.filter(function (x) { return x && !shownIds[x.id]; });
+      if (fresh.length >= 3) songs = fresh;
+      songs.forEach(function (x) { if (x) shownIds[x.id] = 1; });
       fillCards($('.cards', sec), songs);
     }).catch(function (e) {
       if (soft) { sec.remove(); return; }
@@ -1896,6 +2080,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     setNav('home');
     clearInterval(window.__heroTimer);
     HOME_ROWS[0].query = trendQuery();
+    shownIds = {};
     view.innerHTML = '';
 
     /* hero */
@@ -1931,19 +2116,46 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 
     /* personalised rows */
     var seeds = seedArtists(3);
-    promiseRow('Daily Mix', 'Fresh picks for ' + dayLabel(), null, function () {
-      return dailyMix(seeds);
+    var seedIds = seedArtistIds(3);
+
+    promiseRow('Daily Mix', 'Picked for you · ' + dayLabel(), null, function () {
+      return dailyMix(seeds, seedIds);
     }, 'Nothing today', true);
-    if (seeds.length) {
+
+    if (seeds.length || seedIds.length) {
       promiseRow('Made for you', 'A mix built from the artists you play', null, function () {
+        if (seedIds.length) {
+          return artistTopSongs(seedIds, 14).then(function (songs) {
+            return songs.length ? songs : artistMix(seeds, 12, 14);
+          });
+        }
         return artistMix(seeds, 12, 14);
       }, 'Play a few tracks and this row fills up');
 
-      promiseRow('Because you like ' + seeds[0], 'More from ' + seeds[0],
-        '#/search?q=' + encodeURIComponent(seeds[0]), function () {
-          return api('/api/search/songs', { query: seeds[0], page: 0, limit: 12 })
+      var nameSeed = seeds[0] || 'your artists';
+      promiseRow('Because you like ' + nameSeed, 'Popular tracks from ' + nameSeed,
+        '#/search?q=' + encodeURIComponent(nameSeed), function () {
+          if (seedIds.length) {
+            return artistTopSongs([seedIds[0]], 12).then(function (songs) {
+              if (songs.length) return songs;
+              return api('/api/search/songs', { query: nameSeed, page: 0, limit: 12 })
+                .then(function (j) { return resultsOf(j).map(songFrom).filter(Boolean); });
+            });
+          }
+          return api('/api/search/songs', { query: nameSeed, page: 0, limit: 12 })
             .then(function (j) { return resultsOf(j).map(songFrom).filter(Boolean); });
         }, 'No tracks found');
+
+      var likedSeed = state.liked[0];
+      if (likedSeed) {
+        promiseRow('Because you liked “' + likedSeed.name + '”', 'Similar songs, picked for you', null, function () {
+          return api('/api/songs/' + encodeURIComponent(likedSeed.id) + '/suggestions', { limit: 12 })
+            .then(function (j) {
+              var list = (j && j.data) ? (Array.isArray(j.data) ? j.data : [j.data]) : [];
+              return list.map(songFrom).filter(Boolean).filter(function (x) { return x.id !== likedSeed.id; });
+            });
+        }, '', true);
+      }
 
       var lastPlayed = state.recent[0];
       if (lastPlayed && lastPlayed.id) {
@@ -1955,11 +2167,6 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
             });
         }, 'Nothing similar right now', true);
       }
-    } else {
-      promiseRow('Fresh finds', 'A good place to start', '#/search?q=' + encodeURIComponent('new music'),
-        function () {
-          return artistMix(['Arijit Singh', 'Ed Sheeran', 'Diljit Dosanjh', 'A. R. Rahman'], 12, 14);
-        }, 'No tracks found');
     }
 
     /* recently played */
@@ -1969,17 +2176,23 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       fillCards($('.cards', rec), state.recent);
     }
 
-    /* trending row (also feeds hero) */
-    var trendSec = makeRow(HOME_ROWS[0].title, HOME_ROWS[0].sub, '#/search?q=' + encodeURIComponent(HOME_ROWS[0].query));
-    view.appendChild(trendSec);
-    api('/api/search/songs', { query: HOME_ROWS[0].query, page: 0, limit: 14 }).then(function (j) {
-      var songs = resultsOf(j).map(songFrom).filter(Boolean);
-      if (!songs.length) { emptyRow(trendSec, 'No tracks found'); return; }
-      fillCards($('.cards', trendSec), songs);
-    }).catch(function (e) {
-      emptyRow(trendSec, '');
-      $('.cards', trendSec).innerHTML = errorBlock(e);
-    });
+    /* curated rows — built from real playlists, not keyword searches */
+    discoverRow('Trending Now', 'What everyone is playing right now', 'trending now', 0);
+    discoverRow('Top Charts', 'The songs climbing fastest', 'top 50', 0);
+    discoverRow('Bollywood', 'Hindi chart toppers', 'bollywood hits', 0);
+    discoverRow('Punjabi', 'Beat-heavy Punjabi picks', 'punjabi hits', 0);
+    discoverRow('Chill & Lo-Fi', 'Focus, study, unwind', 'lofi chill', 0);
+
+    /* new albums */
+    var alSec = makeRow('New albums', 'Straight from the studios');
+    view.appendChild(alSec);
+    api('/api/search/albums', { query: 'new releases', page: 0, limit: 12 }).then(function (j) {
+      var albums = resultsOf(j).map(albumFrom).filter(Boolean);
+      if (!albums.length) { emptyRow(alSec, 'No albums found'); return; }
+      var cards = $('.cards', alSec);
+      cards.innerHTML = albums.map(function (a, i) { return tileCard(a, 'album', i); }).join('');
+      bindTileCards(cards, albums, 'album', function (id) { location.hash = '#/album/' + id; });
+    }).catch(function () { if (alSec.parentNode) alSec.remove(); });
 
     /* popular artists */
     var artSec = makeRow('Popular artists', 'Fresh voices every day');
@@ -1999,40 +2212,19 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       bindTileCards(cards, artists, 'artist', function (id) { location.hash = '#/artist/' + id; });
     });
 
-    /* playlists */
-    var plSec = makeRow('Top playlists', 'Curated for every mood');
+    discoverRow('Romantic', 'Soft songs for slow hours', 'romantic songs', 0);
+    discoverRow('English Top Hits', 'Global favourites', 'english top hits', 0);
+
+    /* playlists to explore */
+    var plSec = makeRow('Playlists for you', 'Curated for every mood');
     view.appendChild(plSec);
-    api('/api/search/playlists', { query: 'top 50', page: 0, limit: 12 }).then(function (j) {
+    api('/api/search/playlists', { query: 'trending', page: 0, limit: 12 }).then(function (j) {
       var lists = resultsOf(j).map(playlistFrom).filter(Boolean);
       if (!lists.length) { emptyRow(plSec, 'No playlists found'); return; }
       var cards = $('.cards', plSec);
       cards.innerHTML = lists.map(function (p, i) { return tileCard(p, 'playlist', i); }).join('');
       bindTileCards(cards, lists, 'playlist', function (id) { location.hash = '#/playlist/' + id; });
-    }).catch(function () { emptyRow(plSec, 'Playlists unavailable right now'); });
-
-    /* remaining song rows */
-    HOME_ROWS.slice(1).forEach(function (row) {
-      if (row.title === 'English Top Hits') {
-        var alSec = makeRow('New albums', 'Straight from the studios');
-        view.appendChild(alSec);
-        api('/api/search/albums', { query: 'new releases', page: 0, limit: 12 }).then(function (j) {
-          var albums = resultsOf(j).map(albumFrom).filter(Boolean);
-          if (!albums.length) { emptyRow(alSec, 'No albums found'); return; }
-          var cards = $('.cards', alSec);
-          cards.innerHTML = albums.map(function (a, i) { return tileCard(a, 'album', i); }).join('');
-          bindTileCards(cards, albums, 'album', function (id) { location.hash = '#/album/' + id; });
-        }).catch(function () { emptyRow(alSec, 'Albums unavailable right now'); });
-      }
-      var sec = makeRow(row.title, row.sub, '#/search?q=' + encodeURIComponent(row.query));
-      view.appendChild(sec);
-      api('/api/search/songs', { query: row.query, page: 0, limit: row.limit }).then(function (j) {
-        var songs = resultsOf(j).map(songFrom).filter(Boolean);
-        if (!songs.length) { emptyRow(sec, 'No tracks found'); return; }
-        fillCards($('.cards', sec), songs);
-      }).catch(function (e) {
-        $('.cards', sec).innerHTML = errorBlock(e);
-      });
-    });
+    }).catch(function () { if (plSec.parentNode) plSec.remove(); });
 
     var foot = document.createElement('div');
     foot.className = 'state';
@@ -2659,7 +2851,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 
   function setAuthMode(mode) {
     authMode = mode;
-    $$('.auth-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.mode === mode); });
+  $$('.auth-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.mode === mode); });
     $('#authTitle').textContent = mode === 'signup' ? 'Create your Vibeify ID' : 'Welcome back';
     $('#authSub').textContent = mode === 'signup'
       ? 'Sign up once and your likes, history and recommendations follow you on every device.'
@@ -2732,9 +2924,9 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       var snap = await fb.mods.db.get(fb.mods.db.ref(db, 'users/' + uid));
       var d = snap && snap.exists() ? snap.val() : null;
       if (d) {
-        if (Array.isArray(d.liked)) state.liked = d.liked.filter(function (x) { return x && x.id; });
-        if (Array.isArray(d.recent)) state.recent = d.recent.filter(function (x) { return x && x.id; });
-        if (Array.isArray(d.completed)) state.completed = d.completed.filter(function (x) { return x && x.id; });
+        if (Array.isArray(d.liked)) state.liked = stripUrls(d.liked);
+        if (Array.isArray(d.recent)) state.recent = stripUrls(d.recent);
+        if (Array.isArray(d.completed)) state.completed = stripUrls(d.completed);
       } else {
         await saveUserData();
       }
@@ -2865,6 +3057,9 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
   });
 
+  var gBtn = $('#authGoogle');
+  if (gBtn) gBtn.addEventListener('click', googleSignIn);
+
   $('#authSkip').addEventListener('click', function () {
     store('vibeify.guest', 1);
     authHide();
@@ -2952,6 +3147,61 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   $('#vol').value = 0.9;
   renderQueue();
   paintPlayIcon(false);
+
+/* ---------- Google sign-in ---------- */
+  function googleProvider() { return new fb.mods.auth.GoogleAuthProvider(); }
+
+  async function googleSignIn() {
+    if (!fb.ready) { authNote('Google sign-in is unavailable right now.'); return; }
+    var btn = $('#authGoogle');
+    if (btn) btn.disabled = true;
+    authClear();
+    try {
+      await fb.mods.auth.signInWithPopup(fb.auth, googleProvider());
+    } catch (err) {
+      var code = (err && err.code) || '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        try { await fb.mods.auth.signInWithRedirect(fb.auth, googleProvider()); return; }
+        catch (e2) { authNote(authErrorText(e2)); }
+      } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        /* user closed the window */
+      } else if (code === 'auth/account-exists-with-different-credential') {
+        authNote('This email already has a password account — sign in with email instead.');
+      } else {
+        authNote(authErrorText(err));
+      }
+    }
+    if (btn) btn.disabled = false;
+  }
+
+  /* ---------- installable app (PWA) ---------- */
+  var installPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installPrompt = e;
+    var btn = $('#installBtn');
+    if (btn) btn.style.display = '';
+  });
+  window.addEventListener('appinstalled', function () {
+    installPrompt = null;
+    var btn = $('#installBtn');
+    if (btn) btn.style.display = 'none';
+    toast('Vibeify installed');
+  });
+  var installBtn = $('#installBtn');
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!installPrompt) { toast('Use your browser menu → “Add to Home screen”'); return; }
+      installPrompt.prompt();
+      installPrompt.userChoice.then(function () { installPrompt = null; });
+    });
+  }
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
   /* splash: play animation.mp4 once, then reveal the app */
   (function splash() {
     var el = $('#splash'), v = $('#splashVideo');
