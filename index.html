@@ -276,46 +276,58 @@ h1,h2,h3{margin:0;letter-spacing:-.8px}
 @keyframes sh{to{background-position:-200% 0}}
 
 /* ---------------- hero ---------------- */
-.hero{position:relative;margin-top:10px;border-radius:30px;overflow:hidden;padding:44px 46px;display:grid;
-  grid-template-columns:1fr 246px;gap:32px;align-items:center;min-height:300px;
-  border:1px solid rgba(255,255,255,.1);
-  background:linear-gradient(125deg,rgba(var(--bA),.55),rgba(var(--bB),.26) 55%,rgba(6,12,20,.6));
-  box-shadow:0 50px 100px -60px rgba(var(--b1),1),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -40px 80px -60px rgba(var(--b2),.8)}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(40px) saturate(1.7);opacity:.4;transform:scale(1.35)}
-.aurora{position:absolute;inset:-30%;pointer-events:none;filter:blur(60px);opacity:.55}
+.hero{position:relative;margin-top:10px;border-radius:32px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;min-height:340px;
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(120deg,rgba(var(--bA),.5),rgba(var(--bB),.22) 58%,rgba(6,12,20,.75));
+  box-shadow:0 40px 90px -60px rgba(var(--b1),1),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(46px) saturate(1.8);opacity:.55;transform:scale(1.4)}
+.aurora{position:absolute;inset:-30%;pointer-events:none;filter:blur(60px);opacity:.45}
 .aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen}
 .aurora i:nth-child(1){width:420px;height:420px;left:8%;top:0;background:radial-gradient(circle,rgba(var(--b1),.9),transparent 68%);animation:drift1 18s ease-in-out infinite}
 .aurora i:nth-child(2){width:380px;height:380px;right:12%;top:6%;background:radial-gradient(circle,rgba(var(--b2),.75),transparent 68%);animation:drift2 22s ease-in-out infinite}
-.aurora i:nth-child(3){width:340px;height:340px;left:42%;bottom:-12%;background:radial-gradient(circle,rgba(45,212,191,.45),transparent 68%);animation:drift1 26s ease-in-out infinite reverse}
+.aurora i:nth-child(3){width:340px;height:340px;left:42%;bottom:-12%;background:radial-gradient(circle,rgba(45,212,191,.4),transparent 68%);animation:drift1 26s ease-in-out infinite reverse}
 @keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(46px,26px,0) scale(1.12)}}
 @keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-40px,30px,0) scale(.95)}}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(98deg,rgba(5,5,10,.9) 4%,rgba(5,5,10,.52) 58%,rgba(5,5,10,.18))}
-.hero-txt{position:relative;z-index:2;min-width:0}
-.hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hero-badge{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
-  color:rgba(255,255,255,.9);padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(8px)}
-.hero-badge i{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
-.hero-txt h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:800;margin:18px 0 16px;letter-spacing:-2px;overflow-wrap:anywhere}
-.hero-txt h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.5px;
-  background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
-.hero-txt p{color:rgba(255,255,255,.76);font-size:14.5px;line-height:1.7;margin:0 0 24px;max-width:56ch;letter-spacing:0;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.hero-actions{display:flex;gap:11px;flex-wrap:wrap}
-.hero-art{position:relative;z-index:2;justify-self:end;perspective:1000px}
-.hero-art img{width:246px;height:246px;border-radius:26px;object-fit:cover;position:relative;z-index:1;
-  box-shadow:0 44px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.14),0 0 60px -20px rgba(var(--b2),.7);
+.hero-veil{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(5,5,10,.93) 0%,rgba(5,5,10,.66) 46%,rgba(5,5,10,.3) 76%,rgba(5,5,10,.5) 100%),
+  linear-gradient(0deg,rgba(5,5,10,.8),transparent 58%)}
+.hero-txt{position:relative;z-index:2;min-width:0;padding:42px 0 62px 44px}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:9.5px;font-weight:800;letter-spacing:2.8px;
+  text-transform:uppercase;color:rgba(255,255,255,.68)}
+.hero-kicker::before{content:'';width:20px;height:2px;border-radius:2px;background:var(--grad)}
+.hero-txt h1{font-size:clamp(30px,4.2vw,52px);line-height:1.03;font-weight:800;margin:16px 0 12px;letter-spacing:-2.2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.hero-sub{color:rgba(255,255,255,.68);font-size:14px;line-height:1.5;margin:0 0 26px;max-width:52ch;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero-art{position:relative;z-index:2;padding:34px 40px 34px 0;justify-self:end}
+.hero-art img{width:228px;height:228px;border-radius:24px;object-fit:cover;display:block;
+  box-shadow:0 40px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12),0 0 70px -26px rgba(var(--b2),.8);
   transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.hero:hover .hero-art img{transform:rotate(-3deg) scale(1.03)}
-.hero-art::after{content:'';position:absolute;left:6%;right:6%;bottom:-22px;height:34px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(var(--b2),.5),transparent 70%);filter:blur(16px);z-index:0}
-.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero:hover .hero-art img{transform:translateY(-4px) scale(1.02)}
+.hero-dots{position:absolute;left:44px;bottom:26px;display:flex;gap:6px;z-index:3}
+.hero-dot{width:20px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);padding:0;transition:.35s}
+.hero-dot:hover{background:rgba(255,255,255,.5)}
+.hero-dot.on{width:40px;background:linear-gradient(90deg,var(--g2),var(--g3))}
+.hero-txt>*{transition:opacity .32s ease,transform .32s ease}
+.hero.swapping .hero-txt>*{opacity:0;transform:translateY(9px)}
+.hero-art img{transition:opacity .32s ease,transform .32s ease,box-shadow .3s}
+.hero.swapping .hero-art img{opacity:0;transform:scale(.96)}
 .chip{font-size:11px;font-weight:700;padding:6px 13px;border-radius:99px;color:rgba(255,255,255,.88);letter-spacing:.2px;
   background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);backdrop-filter:blur(8px);
   transition:background .2s,box-shadow .2s,transform .2s}
 .chip:hover{background:rgba(255,255,255,.16);color:#fff;transform:translateY(-1px);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 8px 18px -12px rgba(0,0,0,.9)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;border-radius:24px;padding:0}
+  .hero-txt{padding:26px 22px 56px}
+  .hero-txt h1{font-size:clamp(26px,7vw,34px);letter-spacing:-1.4px;margin:12px 0 8px}
+  .hero-sub{font-size:12.5px;margin-bottom:18px}
+  .hero-art{display:none}
+  .hero-dots{left:22px;bottom:20px}
+  .hero-actions .btn{height:42px;padding:0 18px;font-size:13px}
+}
 
 /* ---------------- track list ---------------- */
 .tracks{display:flex;flex-direction:column;gap:1px;margin-top:8px}
@@ -611,6 +623,14 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 .row-arrow[disabled]{opacity:.28;pointer-events:none}
 @media (max-width:900px){.row-arrow{display:none}}
 
+.switch{width:40px;height:23px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;flex:none;
+  margin-left:auto;transition:background .2s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.switch.on{background:var(--grad);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.switch.on::after{transform:translateX(17px)}
+.set-link span small{display:block;margin-top:2px;font-weight:600;font-size:11px}
+
 /* ---------------- settings sheet ---------------- */
 .sheet{position:fixed;top:14px;right:var(--dock);bottom:calc(var(--player-h) + var(--dock) + 12px);width:390px;max-width:94vw;z-index:78;
   display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.1);
@@ -700,7 +720,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   .app{grid-template-columns:224px 1fr}
   .main{padding:0 24px calc(var(--player-h) + var(--dock) + 40px)}
   .cards{grid-auto-columns:162px;gap:18px}
-  .hero{grid-template-columns:1fr;padding:32px}
+  .hero{grid-template-columns:1fr;padding:0}
   .hero-art{display:none}
   .player{grid-template-columns:minmax(170px,1fr) minmax(300px,1.9fr) auto}
 }
@@ -715,14 +735,9 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   .tb-btns{display:none}
   .searchbar kbd{display:none}
   .searchbar input{height:44px;font-size:13.5px}
-  .hero{padding:26px 22px;border-radius:24px;min-height:0}
-  .hero-txt h1{margin:14px 0 12px;letter-spacing:-1.4px}
-  .hero-txt p{-webkit-line-clamp:2;font-size:13.5px;margin-bottom:18px;line-height:1.6}
   .hero-actions{gap:8px}
   .hero-actions .btn{height:43px;padding:0 18px;font-size:13px;gap:7px}
   .hero-actions .btn svg{width:15px;height:15px}
-  .hero-badge{font-size:9px;padding:5px 10px}
-  .chip{font-size:10.5px;padding:5px 11px}
   .cards{grid-auto-columns:142px;gap:14px;padding-bottom:14px}
   .card .art{border-radius:17px}
   .card .play{width:40px;height:40px;right:9px;bottom:9px}
@@ -765,6 +780,20 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   .tabbar a.active{color:#fff}
   .tabbar a.active svg{color:var(--t2);transform:translateY(-1px) scale(1.06)}
   .p-left .icon-btn.like{width:34px;height:34px}
+
+  /* mobile: drop the expensive effects that make phones stutter */
+  body::after{display:none}
+  .aurora{display:none}
+  .hero-bg{display:none}
+  .topbar.scrolled,.player,.queue,.sheet{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .player{background:rgba(11,11,17,.98)}
+  .queue,.sheet{background:rgba(10,10,16,.99)}
+  .card .art{box-shadow:0 10px 22px -14px rgba(0,0,0,.95)}
+  .hero{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .detail::before{filter:blur(28px);opacity:.42}
+  .row{content-visibility:auto;contain-intrinsic-size:auto 300px}
+  .p-art{box-shadow:none}
+  .np-art img{box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
 }
 @media (max-width:400px){
   .cards{grid-auto-columns:130px}
@@ -1011,8 +1040,19 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       <div id="setAccount"></div>
     </section>
     <section class="set-sec">
+      <h4>Playback</h4>
+      <button class="set-link" id="fadeToggle" type="button" style="width:100%;text-align:left">
+        <span>Smooth transitions<br><small style="color:var(--dim);font-weight:600">Fade between songs</small></span>
+        <span class="switch" id="fadeSwitch"></span>
+      </button>
+      <button class="set-link" id="normToggle" type="button" style="width:100%;text-align:left;margin-top:9px">
+        <span>Volume normalizer<br><small style="color:var(--dim);font-weight:600">Even out loud and quiet tracks</small></span>
+        <span class="switch" id="normSwitch"></span>
+      </button>
+    </section>
+    <section class="set-sec" id="installSec" style="display:none">
       <h4>App</h4>
-      <button class="set-link" id="installBtn" type="button" style="width:100%;text-align:left;display:none">
+      <button class="set-link" id="installBtn" type="button" style="width:100%;text-align:left">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         Install on this device
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -1285,6 +1325,8 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     liked: stripUrls(store('vibeify.liked')),
     recent: stripUrls(store('vibeify.recent')),
     completed: stripUrls(store('vibeify.completed')),
+    fade: store('vibeify.fade') !== 0,
+    volume: (function () { var v = store('vibeify.volume'); return (typeof v === 'number' && v >= 0 && v <= 1) ? v : 0.9; })(),
     searchTab: 'all',
     searchData: null,
     searchQuery: ''
@@ -1316,7 +1358,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
      ====================================================================== */
   function songCard(s, i) {
     return '<div class="card" data-idx="' + i + '" tabindex="0" role="button" aria-label="Play ' + esc(s.name) + '">' +
-      '<div class="art"><img src="' + esc(s.image) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.PH">' +
+      '<div class="art"><img src="' + esc(s.image) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.PH">' +
       '<span class="badge-eq"><i></i><i></i><i></i></span>' +
       '<span class="play">' + ICONS.play + '</span></div>' +
       '<div class="t">' + esc(s.name) + '</div>' +
@@ -1326,7 +1368,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   function tileCard(item, kind, i) {
     var sub = kind === 'album' ? (item.artist || '') : kind === 'playlist' ? (item.description || 'Playlist') : '';
     return '<div class="card" data-kind="' + kind + '" data-id="' + esc(item.id) + '" data-idx="' + i + '" tabindex="0" role="button">' +
-      '<div class="art"><img src="' + esc(item.image) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.PH">' +
+      '<div class="art"><img src="' + esc(item.image) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.PH">' +
       '<span class="play">' + ICONS.play + '</span></div>' +
       '<div class="t">' + esc(item.name) + '</div>' +
       '<div class="s">' + esc(sub) + '</div></div>';
@@ -1334,7 +1376,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 
   function artistCard(a, i) {
     return '<div class="card artist" data-kind="artist" data-id="' + esc(a.id) + '" data-idx="' + i + '" tabindex="0" role="button">' +
-      '<div class="art round"><img src="' + esc(a.image) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.PH"></div>' +
+      '<div class="art round"><img src="' + esc(a.image) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.PH"></div>' +
       '<div class="t">' + esc(a.name) + '</div>' +
       '<div class="s">Artist</div></div>';
   }
@@ -1423,7 +1465,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       '<div class="tk-i"><span>' + (i + 1) + '</span>' +
         '<svg class="tk-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.29 1.55.87l10.4-6.86a1 1 0 0 0 0-1.74L9.55 4.27A1 1 0 0 0 8 5.14z"/></svg>' +
         '<div class="tk-eq"><i></i><i></i><i></i></div></div>' +
-      '<div class="tk-art"><img src="' + esc(s.image) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.PH"></div>' +
+      '<div class="tk-art"><img src="' + esc(s.image) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.PH"></div>' +
       '<div class="tk-main"><div class="tk-name">' + esc(s.name) + '</div><div class="tk-artist">' + esc(s.artist) + '</div></div>' +
       '<div class="tk-album">' + esc(s.album || '—') + '</div>' +
       '<div class="tk-dur">' + (s.duration ? fmt(s.duration) : '') + '</div>' +
@@ -1610,10 +1652,15 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     setLoading(true);
     var url = await resolveUrl(song);
     if (!url) { handleTrackFail(song); return; }
+    var wasPlaying = !audio.paused && !!audio.src;
+    if (state.fade && wasPlaying) await fadeOut(300);
+    norm.retried = false;
     audio.src = url;
+    audio.volume = state.fade ? 0 : state.volume;
     try {
       await audio.play();
       failStreak = 0;
+      if (state.fade) fadeIn(750);
       pushRecent(song);
       prefetchNext();
     } catch (err) {
@@ -1723,6 +1770,12 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   audio.addEventListener('ended', function () { markCompleted(current); next(true); });
   audio.addEventListener('error', function () {
     if (!audio.src) return;
+    if (norm.on && !norm.retried) {
+      norm.retried = true;
+      setNormalizer(false, true);
+      toast('Normalizer off — this track blocks audio processing');
+      return;
+    }
     handleTrackFail(current);
   });
   audio.addEventListener('timeupdate', function () {
@@ -1904,6 +1957,11 @@ async function dailyMix(seeds, ids) {
 async function discoverRow(title, sub, query, pick) {
     var sec = makeRow(title, sub);
     view.appendChild(sec);
+    whenVisible(sec, function () { loadDiscover(sec, query, pick); });
+    return sec;
+  }
+
+  async function loadDiscover(sec, query, pick) {
     try {
       var j = await api('/api/search/playlists', { query: query, page: 0, limit: 8 });
       var lists = resultsOf(j).map(playlistFrom).filter(Boolean);
@@ -1964,11 +2022,34 @@ async function discoverRow(title, sub, query, pick) {
   }
 
   /* A row that fills itself from a promise of songs. */
+/* ---------- lazy rows: fetch a row only when it nears the screen ---------- */
+  var rowIO = null;
+
+  function resetRowIO() {
+    if (rowIO) { rowIO.disconnect(); rowIO = null; }
+    if (typeof IntersectionObserver === 'undefined') return;
+    rowIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        rowIO.unobserve(el);
+        if (el.__load) { var fn = el.__load; el.__load = null; fn(); }
+      });
+    }, { rootMargin: '700px 0px' });
+  }
+
+  function whenVisible(sec, fn) {
+    if (!rowIO) { fn(); return; }
+    sec.__load = fn;
+    rowIO.observe(sec);
+  }
+
   var shownIds = {};
 
   function promiseRow(title, sub, moreHref, loader, emptyMsg, soft) {
     var sec = makeRow(title, sub, moreHref);
     view.appendChild(sec);
+    whenVisible(sec, function () {
     loader().then(function (songs) {
       if (!songs || !songs.length) {
         if (soft) { sec.remove(); return; }
@@ -1984,12 +2065,13 @@ async function discoverRow(title, sub, query, pick) {
       var cards = $('.cards', sec);
       if (cards) cards.innerHTML = errorBlock(e);
     });
+    });
     return sec;
   }
 
 
   /* ---------- hero: rotating slides ---------- */
-  function goHero(hero, index) {
+function goHero(hero, index) {
     var slides = hero.__slides;
     if (!slides || !slides.length) return;
     hero.__i = (index + slides.length) % slides.length;
@@ -1999,14 +2081,15 @@ async function discoverRow(title, sub, query, pick) {
     setTimeout(function () {
       $('.hero-bg', hero).style.backgroundImage = 'url("' + s.image + '")';
       $('#heroArt', hero).src = s.image;
-      $('.eyebrow', hero).textContent = s.eyebrow;
-      $('.hero-txt h1', hero).innerHTML = s.title;
-      $('.hero-txt p', hero).textContent = s.desc;
+      $('#heroKicker', hero).textContent = s.kicker;
+      $('#heroTitle', hero).textContent = s.title;
+      $('#heroSub', hero).textContent = s.sub;
       $('#heroPlay').innerHTML = ICONS.play + s.cta;
       $$('.hero-dot', hero).forEach(function (d, k) { d.classList.toggle('on', k === hero.__i); });
       hero.classList.remove('swapping');
     }, 180);
   }
+
 
   function startHeroTimer(hero) {
     clearInterval(window.__heroTimer);
@@ -2028,10 +2111,10 @@ async function discoverRow(title, sub, query, pick) {
         var songs = resultsOf(res[0].value).map(songFrom).filter(Boolean);
         if (songs.length) {
           slides.push({
-            eyebrow: 'Trending now',
-            title: 'Trending <em>right now</em>',
-            desc: 'Start with “' + songs[0].name + '” by ' + songs[0].artist + ' — then let the queue run.',
-            image: songs[0].image, cta: 'Play trending', songs: songs
+            kicker: 'Trending today',
+            title: songs[0].name,
+            sub: songs[0].artist + (songs[0].album ? ' · ' + songs[0].album : ''),
+            image: songs[0].image, cta: 'Play', songs: songs
           });
         }
       }
@@ -2040,8 +2123,8 @@ async function discoverRow(title, sub, query, pick) {
         if (lists.length) {
           var p = lists[0];
           slides.push({
-            eyebrow: 'Playlist spotlight', title: esc(p.name.length > 46 ? p.name.slice(0, 46) + '…' : p.name),
-            desc: p.description || 'A playlist worth your evening.',
+            kicker: 'Playlist spotlight', title: p.name,
+            sub: (p.songCount ? p.songCount + ' songs · ' : '') + 'handpicked for you',
             image: p.image, cta: 'Open playlist', href: '#/playlist/' + p.id
           });
         }
@@ -2051,8 +2134,8 @@ async function discoverRow(title, sub, query, pick) {
         if (albums.length) {
           var a = albums[0];
           slides.push({
-            eyebrow: 'New album', title: esc(a.name.length > 46 ? a.name.slice(0, 46) + '…' : a.name),
-            desc: (a.artist ? a.artist + ' · ' : '') + 'Fresh release, straight from the studio.',
+            kicker: 'New album', title: a.name,
+            sub: (a.artist || 'Fresh release') + (a.year ? ' · ' + a.year : ''),
             image: a.image, cta: 'View album', href: '#/album/' + a.id
           });
         }
@@ -2081,6 +2164,7 @@ async function discoverRow(title, sub, query, pick) {
     clearInterval(window.__heroTimer);
     HOME_ROWS[0].query = trendQuery();
     shownIds = {};
+    resetRowIO();
     view.innerHTML = '';
 
     /* hero */
@@ -2091,17 +2175,16 @@ async function discoverRow(title, sub, query, pick) {
       '<div class="aurora"><i></i><i></i><i></i></div>' +
       '<div class="hero-veil"></div>' +
       '<div class="hero-txt">' +
-      '<div class="hero-top"><span class="eyebrow">Vibeify presents</span>' +
-      '<span class="hero-badge"><i></i>Live · HD audio</span></div>' +
-      '<h1>Music that matches<br><em>your mood</em></h1>' +
-      '<p>Stream trending songs, albums, artists and playlists — all in one place, all in high quality.</p>' +
-      '<div class="hero-actions">' +
-      '<button class="btn primary" id="heroPlay">' + ICONS.play + 'Play trending</button>' +
-      '<button class="btn ghost" id="heroSearch">Search music</button></div>' +
-      '<div class="hero-chips"><span class="chip">HD audio</span><span class="chip">Bollywood</span><span class="chip">Punjabi</span><span class="chip">English</span><span class="chip">Indie</span></div>' +
-      '<div class="hero-dots" id="heroDots"></div>' +
+        '<span class="hero-kicker" id="heroKicker">Featured today</span>' +
+        '<h1 id="heroTitle">Loading…</h1>' +
+        '<p class="hero-sub" id="heroSub"> </p>' +
+        '<div class="hero-actions">' +
+          '<button class="btn primary" id="heroPlay">' + ICONS.play + 'Play</button>' +
+          '<button class="btn ghost" id="heroSearch">Browse</button>' +
+        '</div>' +
       '</div>' +
-      '<div class="hero-art"><img id="heroArt" alt="" src="' + PH + '"></div>';
+      '<div class="hero-art"><img id="heroArt" alt="" src="' + PH + '"></div>' +
+      '<div class="hero-dots" id="heroDots"></div>';
     view.appendChild(hero);
 
     $('#heroSearch').addEventListener('click', function () { $('#searchInput').focus(); location.hash = '#/search'; });
@@ -2121,6 +2204,16 @@ async function discoverRow(title, sub, query, pick) {
     promiseRow('Daily Mix', 'Picked for you · ' + dayLabel(), null, function () {
       return dailyMix(seeds, seedIds);
     }, 'Nothing today', true);
+
+    var myTop = [];
+    state.liked.concat(state.completed).forEach(function (x) {
+      if (x && x.id && !myTop.some(function (y) { return y.id === x.id; })) myTop.push(x);
+    });
+    if (myTop.length >= 4) {
+      promiseRow('Your top songs', 'The ones you keep coming back to', null, function () {
+        return Promise.resolve(myTop.slice(0, 14));
+      }, '', true);
+    }
 
     if (seeds.length || seedIds.length) {
       promiseRow('Made for you', 'A mix built from the artists you play', null, function () {
@@ -2186,6 +2279,7 @@ async function discoverRow(title, sub, query, pick) {
     /* new albums */
     var alSec = makeRow('New albums', 'Straight from the studios');
     view.appendChild(alSec);
+    whenVisible(alSec, function () {
     api('/api/search/albums', { query: 'new releases', page: 0, limit: 12 }).then(function (j) {
       var albums = resultsOf(j).map(albumFrom).filter(Boolean);
       if (!albums.length) { emptyRow(alSec, 'No albums found'); return; }
@@ -2193,10 +2287,12 @@ async function discoverRow(title, sub, query, pick) {
       cards.innerHTML = albums.map(function (a, i) { return tileCard(a, 'album', i); }).join('');
       bindTileCards(cards, albums, 'album', function (id) { location.hash = '#/album/' + id; });
     }).catch(function () { if (alSec.parentNode) alSec.remove(); });
+    });
 
     /* popular artists */
     var artSec = makeRow('Popular artists', 'Fresh voices every day');
     view.appendChild(artSec);
+    whenVisible(artSec, function () {
     Promise.allSettled(artistsOfDay(6).map(function (n) {
       return api('/api/search/artists', { query: n, page: 0, limit: 1 });
     })).then(function (res) {
@@ -2211,6 +2307,7 @@ async function discoverRow(title, sub, query, pick) {
       cards.innerHTML = artists.map(artistCard).join('');
       bindTileCards(cards, artists, 'artist', function (id) { location.hash = '#/artist/' + id; });
     });
+    });
 
     discoverRow('Romantic', 'Soft songs for slow hours', 'romantic songs', 0);
     discoverRow('English Top Hits', 'Global favourites', 'english top hits', 0);
@@ -2218,6 +2315,7 @@ async function discoverRow(title, sub, query, pick) {
     /* playlists to explore */
     var plSec = makeRow('Playlists for you', 'Curated for every mood');
     view.appendChild(plSec);
+    whenVisible(plSec, function () {
     api('/api/search/playlists', { query: 'trending', page: 0, limit: 12 }).then(function (j) {
       var lists = resultsOf(j).map(playlistFrom).filter(Boolean);
       if (!lists.length) { emptyRow(plSec, 'No playlists found'); return; }
@@ -2225,11 +2323,12 @@ async function discoverRow(title, sub, query, pick) {
       cards.innerHTML = lists.map(function (p, i) { return tileCard(p, 'playlist', i); }).join('');
       bindTileCards(cards, lists, 'playlist', function (id) { location.hash = '#/playlist/' + id; });
     }).catch(function () { if (plSec.parentNode) plSec.remove(); });
+    });
 
     var foot = document.createElement('div');
     foot.className = 'state';
     foot.style.cssText = 'padding:40px 10px 10px;font-size:12px';
-    foot.innerHTML = 'Vibeify v1.0 · music data from the JioSaavn API · built for personal listening';
+    foot.innerHTML = 'Vibeify v1.0 · made by Krishna · for personal listening';
     view.appendChild(foot);
   }
 
@@ -2647,11 +2746,15 @@ async function discoverRow(title, sub, query, pick) {
     $('#btnMute').classList.toggle('on', audio.muted);
   });
   $('#vol').addEventListener('input', function () {
-    audio.volume = Number(this.value);
-    audio.muted = audio.volume === 0;
-    this.style.setProperty('--p', (Number(this.value) * 100) + '%');
+    clearInterval(fadeTimer);
+    state.volume = Number(this.value);
+    store('vibeify.volume', state.volume);
+    audio.volume = state.volume;
+    audio.muted = state.volume === 0;
+    this.style.setProperty('--p', (state.volume * 100) + '%');
   });
-  $('#vol').style.setProperty('--p', '90%');
+  $('#vol').value = state.volume;
+  $('#vol').style.setProperty('--p', (state.volume * 100) + '%');
   $('#seek').addEventListener('input', function () {
     this.__dragging = true;
     this.style.setProperty('--p', (Number(this.value) / 10) + '%');
@@ -3139,12 +3242,133 @@ async function discoverRow(title, sub, query, pick) {
   $('#tabSettings').addEventListener('click', function (e) { e.preventDefault(); openSettings(); });
   $('#settingsClose').addEventListener('click', closeSettings);
   $('#settingsAbout').addEventListener('click', closeSettings);
+  $('#fadeToggle').addEventListener('click', function () { setFade(!state.fade); });
+  $('#normToggle').addEventListener('click', function () { setNormalizer(!norm.on); });
 
-  /* boot */
-  audio.volume = 0.9;
+/* ---------- smooth transitions + volume normalizer ---------- */
+  var fadeTimer = null;
+
+  function fadeVolume(to, ms, done) {
+    clearInterval(fadeTimer);
+    var from = audio.volume;
+    var steps = Math.max(1, Math.round(ms / 25));
+    var i = 0;
+    if (steps <= 1) { audio.volume = to; if (done) done(); return; }
+    fadeTimer = setInterval(function () {
+      i++;
+      audio.volume = Math.max(0, Math.min(1, from + (to - from) * (i / steps)));
+      if (i >= steps) {
+        clearInterval(fadeTimer);
+        audio.volume = to;
+        if (done) done();
+      }
+    }, 25);
+  }
+
+  function fadeOut(ms) {
+    return new Promise(function (resolve) { fadeVolume(0, ms || 320, resolve); });
+  }
+
+  function fadeIn(ms) {
+    fadeVolume(state.volume, ms || 750);
+  }
+
+  var norm = { on: false, ctx: null, src: null, comp: null, gain: null, ready: false, retried: false };
+
+  function buildNormChain() {
+    if (norm.ctx) return norm.ready;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      norm.ctx = new AC();
+      norm.src = norm.ctx.createMediaElementSource(audio);
+      norm.comp = norm.ctx.createDynamicsCompressor();
+      norm.comp.threshold.value = -26;
+      norm.comp.knee.value = 22;
+      norm.comp.ratio.value = 12;
+      norm.comp.attack.value = 0.004;
+      norm.comp.release.value = 0.25;
+      norm.gain = norm.ctx.createGain();
+      norm.gain.gain.value = 1.08;
+      norm.ready = true;
+      return true;
+    } catch (e) {
+      norm.ready = false;
+      return false;
+    }
+  }
+
+  function wireNorm(on) {
+    if (!norm.ready) return;
+    try { norm.src.disconnect(); } catch (e) {}
+    if (on) {
+      norm.src.connect(norm.comp);
+      norm.comp.connect(norm.gain);
+      norm.gain.connect(norm.ctx.destination);
+    } else {
+      norm.src.connect(norm.ctx.destination);
+    }
+    if (norm.ctx.state === 'suspended') norm.ctx.resume();
+  }
+
+  function reloadCurrent() {
+    if (!current || !audio.src) return;
+    var pos = audio.currentTime || 0;
+    var wasPlaying = !audio.paused;
+    var src = audio.src;
+    audio.pause();
+    audio.src = src;
+    audio.addEventListener('loadedmetadata', function once() {
+      audio.removeEventListener('loadedmetadata', once);
+      try { audio.currentTime = pos; } catch (e) {}
+      if (wasPlaying) audio.play().catch(function () {});
+    });
+    audio.load();
+  }
+
+  function setNormalizer(on, quiet) {
+    if (on && !buildNormChain()) {
+      norm.on = false;
+      store('vibeify.normalize', 0);
+      paintPlayback();
+      if (!quiet) toast('Normalizer is not supported here');
+      return;
+    }
+    norm.on = !!on;
+    store('vibeify.normalize', norm.on ? 1 : 0);
+    norm.retried = false;
+    if (norm.on) {
+      audio.crossOrigin = 'anonymous';
+      wireNorm(true);
+      reloadCurrent();
+    } else {
+      wireNorm(false);
+      try { audio.removeAttribute('crossorigin'); } catch (e) {}
+      audio.crossOrigin = null;
+      reloadCurrent();
+    }
+    paintPlayback();
+  }
+
+  function setFade(on) {
+    state.fade = !!on;
+    store('vibeify.fade', state.fade ? 1 : 0);
+    if (!state.fade) { clearInterval(fadeTimer); audio.volume = state.volume; }
+    paintPlayback();
+  }
+
+  function paintPlayback() {
+    var f = $('#fadeSwitch'), n = $('#normSwitch');
+    if (f) f.classList.toggle('on', !!state.fade);
+    if (n) n.classList.toggle('on', !!norm.on);
+  }
+
+    /* boot */
+  audio.volume = state.volume;
   applyTheme(store('vibeify.theme') || 'aurora');
   $('#pArtImg').src = PH;
-  $('#vol').value = 0.9;
+  if (store('vibeify.normalize')) setNormalizer(true, true);
+  paintPlayback();
   renderQueue();
   paintPlayIcon(false);
 
@@ -3174,18 +3398,18 @@ async function discoverRow(title, sub, query, pick) {
     if (btn) btn.disabled = false;
   }
 
-  /* ---------- installable app (PWA) ---------- */
+/* ---------- installable app (PWA) ---------- */
   var installPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     installPrompt = e;
-    var btn = $('#installBtn');
-    if (btn) btn.style.display = '';
+    var sec = $('#installSec');
+    if (sec) sec.style.display = '';
   });
   window.addEventListener('appinstalled', function () {
     installPrompt = null;
-    var btn = $('#installBtn');
-    if (btn) btn.style.display = 'none';
+    var sec = $('#installSec');
+    if (sec) sec.style.display = 'none';
     toast('Vibeify installed');
   });
   var installBtn = $('#installBtn');
