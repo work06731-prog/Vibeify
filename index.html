@@ -56,6 +56,36 @@
   --b1:212,212,216; --b2:161,161,170; --bA:82,82,91; --bB:63,63,70;
   --t1:#e4e4e7; --t2:#f4f4f5; --t3:#ffffff;
 }
+[data-theme="midnight"]{
+  --g1:#1d4ed8; --g2:#4f46e5; --g3:#38bdf8;
+  --b1:79,70,229; --b2:56,189,248; --bA:29,78,216; --bB:56,189,248;
+  --t1:#bfdbfe; --t2:#bae6fd; --t3:#7dd3fc;
+}
+[data-theme="cherry"]{
+  --g1:#b91c1c; --g2:#e11d48; --g3:#fb923c;
+  --b1:225,29,72; --b2:251,146,60; --bA:185,28,28; --bB:251,146,60;
+  --t1:#fecdd3; --t2:#fed7aa; --t3:#fdba74;
+}
+[data-theme="sand"]{
+  --g1:#92400e; --g2:#d97706; --g3:#fde68a;
+  --b1:217,119,6; --b2:253,230,138; --bA:146,64,14; --bB:217,119,6;
+  --t1:#fde68a; --t2:#fef3c7; --t3:#fcd34d;
+}
+[data-theme="mint"]{
+  --g1:#0d9488; --g2:#14b8a6; --g3:#a7f3d0;
+  --b1:20,184,166; --b2:167,243,208; --bA:13,148,136; --bB:20,184,166;
+  --t1:#ccfbf1; --t2:#a7f3d0; --t3:#99f6e4;
+}
+[data-theme="lavender"]{
+  --g1:#7c3aed; --g2:#a78bfa; --g3:#f0abfc;
+  --b1:167,139,250; --b2:240,171,252; --bA:124,58,237; --bB:192,132,252;
+  --t1:#ddd6fe; --t2:#fae8ff; --t3:#f5d0fe;
+}
+[data-theme="cyber"]{
+  --g1:#0f766e; --g2:#22d3ee; --g3:#a3e635;
+  --b1:34,211,238; --b2:163,230,53; --bA:15,118,110; --bB:163,230,53;
+  --t1:#a5f3fc; --t2:#d9f99d; --t3:#bef264;
+}
 :root{
   --brand:var(--g1); --brand2:var(--g3); --violet:var(--g2);
   --grad:linear-gradient(135deg,var(--g1) 0%,var(--g2) 44%,var(--g3) 100%);
@@ -217,6 +247,16 @@ em{font-style:normal}
 .searchbar kbd{position:absolute;right:14px;font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:7px;
   padding:2px 7px;font-family:inherit;background:rgba(0,0,0,.32)}
 .tb-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* button polish */
+.btn.primary:hover{box-shadow:0 26px 50px -18px rgba(var(--b2),1),0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.primary:active{box-shadow:0 12px 26px -14px rgba(var(--b2),1),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.ghost:hover{border-color:transparent}
+.btn.sm{letter-spacing:0}
+.tab:active,.seg button:active,.theme-opt:active{transform:scale(.96)}
+.switch{cursor:pointer}
+.icon-btn:focus-visible,.btn:focus-visible,.tab:focus-visible{outline:2px solid rgba(var(--b2),.85);outline-offset:3px}
+.row-arrow:focus-visible{outline-offset:2px}
 
 /* ---------------- common ---------------- */
 .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--t2);font-weight:800}
@@ -385,6 +425,26 @@ h1,h2,h3{margin:0;letter-spacing:-.8px}
 .section-title h2::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:4px;height:17px;border-radius:4px;background:var(--grad)}
 .grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:22px}
 
+/* ---------------- profile ---------------- */
+.profile-ava{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-size:52px;font-weight:800;letter-spacing:-2px;color:#fff;background:var(--grad);
+  box-shadow:0 30px 60px -26px rgba(var(--b2),.9),inset 0 2px 0 rgba(255,255,255,.45),0 0 0 1px rgba(255,255,255,.14)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.stat{padding:18px 20px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px var(--line)}
+.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.stat span{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:5px}
+.artist-chips{display:flex;gap:9px;flex-wrap:wrap}
+.artist-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:99px;font-size:13px;font-weight:700;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:.2s;color:var(--txt)}
+.artist-chip:hover{background:rgba(255,255,255,.11);transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--line2)}
+.artist-chip i{width:6px;height:6px;border-radius:50%;background:var(--grad);flex:none}
+@media (max-width:900px){
+  .profile-ava{width:96px;height:96px;font-size:38px}
+  .stat b{font-size:20px}
+  .stat{padding:14px 15px}
+}
+
 /* ---------------- search ---------------- */
 .page-head{padding:16px 0 4px}
 .page-head h1{font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-2px}
@@ -431,6 +491,20 @@ h1,h2,h3{margin:0;letter-spacing:-.8px}
 .banner b{display:block;color:#fff;margin-bottom:4px}
 .banner button{margin-left:auto;flex:none;padding:8px 15px;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-weight:700;font-size:12px;transition:.2s}
 .banner button:hover{background:rgba(255,255,255,.25)}
+
+/* ---------------- timeline (wave / dots / line) ---------------- */
+.timeline{position:relative;flex:1;height:36px;cursor:pointer;touch-action:none;border-radius:8px;
+  transition:background .2s}
+.timeline:hover{background:rgba(255,255,255,.04)}
+.timeline canvas{display:block;pointer-events:none}
+.timeline:focus-visible{outline:2px solid rgba(var(--b2),.7);outline-offset:3px}
+.np-timeline{height:40px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px;border-radius:14px;
+  background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.seg button{padding:9px 6px;border-radius:10px;font-size:12px;font-weight:700;color:var(--muted);transition:.2s}
+.seg button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.seg button.on{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 
 /* ---------------- player dock ---------------- */
 .player{position:fixed;left:var(--dock);right:var(--dock);bottom:var(--dock);z-index:60;height:var(--player-h);
@@ -644,6 +718,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 .set-sec{margin-bottom:22px}
 .set-sec h4{font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--dim);font-weight:800;margin:0 0 11px}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.set-sec .themes{max-height:none}
 .theme-opt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 6px;border-radius:14px;
   background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:.2s;color:var(--muted);font-size:11px;font-weight:700}
 .theme-opt:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
@@ -856,11 +931,11 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       </a>
     </nav>
 
-    <div class="side-user" id="sideUser" style="display:none">
+    <a class="side-user" id="sideUser" href="#/profile" style="display:none;text-decoration:none">
       <span class="side-ava" id="sideUserAva">?</span>
       <span class="side-card-txt"><b id="sideUserMail">Signed in</b><small id="sideUserSub">Synced</small></span>
       <button class="mini-btn" id="btnSignOut" type="button">Sign out</button>
-    </div>
+    </a>
     <div class="side-foot">
       <div><span class="dot"></span><b>Vibeify</b> v1.0 · HD audio</div>
     </div>
@@ -947,7 +1022,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     </div>
     <div class="p-seek">
       <span id="tCur">0:00</span>
-      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Seek"></div>
       <span id="tDur">0:00</span>
     </div>
   </div>
@@ -994,7 +1069,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     </div>
     <div class="np-seek">
       <span id="npCur">0:00</span>
-      <input type="range" id="npSeek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      <div class="timeline np-timeline" id="npTimeline" role="slider" tabindex="0" aria-label="Seek"></div>
       <span id="npDur">0:00</span>
     </div>
     <div class="np-controls">
@@ -1049,6 +1124,15 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
         <span>Volume normalizer<br><small style="color:var(--dim);font-weight:600">Even out loud and quiet tracks</small></span>
         <span class="switch" id="normSwitch"></span>
       </button>
+      <div style="margin-top:14px">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);margin-bottom:8px">Timeline style</div>
+        <div class="seg" id="tlStyles">
+          <button type="button" data-style="sine">Wave</button>
+          <button type="button" data-style="bars">Bars</button>
+          <button type="button" data-style="dots">Dots</button>
+          <button type="button" data-style="line">Line</button>
+        </div>
+      </div>
     </section>
     <section class="set-sec" id="installSec" style="display:none">
       <h4>App</h4>
@@ -1326,6 +1410,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     recent: stripUrls(store('vibeify.recent')),
     completed: stripUrls(store('vibeify.completed')),
     fade: store('vibeify.fade') !== 0,
+    timeline: (function () { var t = store('vibeify.timeline'); return t === 'wave' ? 'sine' : (t || 'sine'); })(),
     volume: (function () { var v = store('vibeify.volume'); return (typeof v === 'number' && v >= 0 && v <= 1) ? v : 0.9; })(),
     searchTab: 'all',
     searchData: null,
@@ -1334,6 +1419,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 
   var audio = $('#audio');
   var current = null;
+  var timelines = [];
 
   /* ======================================================================
      Toasts + error UI
@@ -1679,6 +1765,8 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   }
 
   function paintNowPlaying(song) {
+    var seed = hashSeed(song.id || song.name);
+    timelines.forEach(function (t) { t.setSeed(seed); t.setRatio(0); });
     $('#pTitle').textContent = song.name;
     $('#pArtist').textContent = song.artist;
     $('#pArtImg').src = song.image;
@@ -1782,20 +1870,15 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     var d = audio.duration || 0, c = audio.currentTime || 0;
     var pct = d ? (c / d) * 100 : 0;
     $('#pProgress').style.width = pct + '%';
-    var seek = $('#seek');
-    if (!seek.__dragging) seek.value = d ? Math.round((c / d) * 1000) : 0;
-    seek.style.setProperty('--p', pct + '%');
+    var ratio = d ? (c / d) : 0;
+    timelines.forEach(function (t) { t.setRatio(ratio); });
     $('#tCur').textContent = fmt(c);
     $('#tDur').textContent = fmt(d);
-    var nps = $('#npSeek');
-    if (nps) {
-      if (!nps.__dragging) nps.value = d ? Math.round((c / d) * 1000) : 0;
-      nps.style.setProperty('--p', pct + '%');
-    }
     var npc = $('#npCur'), npd = $('#npDur');
     if (npc) npc.textContent = fmt(c);
     if (npd) npd.textContent = fmt(d);
   });
+
   audio.addEventListener('loadedmetadata', function () {
     $('#tDur').textContent = fmt(audio.duration);
     if (current && !current.duration) current.duration = Math.round(audio.duration || 0);
@@ -2646,6 +2729,68 @@ function goHero(hero, index) {
     paintAccount();
   }
 
+
+  /* ---------- Profile ---------- */
+  function renderProfile() {
+    setNav('profile');
+    var joined = store('vibeify.joined');
+    if (!joined) { joined = Date.now(); store('vibeify.joined', joined); }
+    var joinedTxt = '';
+    try { joinedTxt = new Date(joined).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) {}
+
+    var artists = seedArtists(8);
+    var artistCount = {};
+    state.liked.concat(state.completed, state.recent).forEach(function (x) {
+      String((x && x.artist) || '').split(',').forEach(function (a) {
+        a = a.trim();
+        if (a && a !== 'Unknown artist') artistCount[a] = 1;
+      });
+    });
+    var totalArtists = Object.keys(artistCount).length;
+    var name = fb.user ? (fb.user.email || 'Signed in') : 'Guest listener';
+    var initial = (name.charAt(0) || 'V').toUpperCase();
+
+    view.innerHTML =
+      '<header class="detail">' +
+        '<div class="profile-ava">' + esc(initial) + '</div>' +
+        '<div class="detail-info">' +
+          '<span class="eyebrow">' + (fb.user ? 'Your profile' : 'Guest profile') + '</span>' +
+          '<h1>' + esc(name) + '</h1>' +
+          '<div class="detail-meta">' +
+            (joinedTxt ? '<span>Since ' + esc(joinedTxt) + '</span>' : '') +
+            '<span>' + (fb.user ? 'Synced account' : 'Saved on this device') + '</span>' +
+          '</div>' +
+          '<div class="detail-actions">' +
+            (fb.user
+              ? '<button class="btn primary" id="profOut">Sign out</button>'
+              : '<button class="btn primary" id="profIn">Create / sign in</button>') +
+            '<a class="btn ghost" href="#/liked">Liked songs</a>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + state.liked.length + '</b><span>Liked songs</span></div>' +
+        '<div class="stat"><b>' + state.completed.length + '</b><span>Songs played</span></div>' +
+        '<div class="stat"><b>' + totalArtists + '</b><span>Artists</span></div>' +
+      '</div>' +
+      (artists.length
+        ? '<div class="section-title"><h2>Your top artists</h2></div><div class="artist-chips">' +
+          artists.map(function (a) { return '<a class="artist-chip" href="#/search?q=' + encodeURIComponent(a) + '"><i></i>' + esc(a) + '</a>'; }).join('') +
+          '</div>'
+        : '') +
+      (state.recent.length
+        ? '<div class="section-title"><h2>Recently played</h2></div><div class="tracks" id="profTracks">' +
+          state.recent.slice(0, 8).map(trackRow).join('') + '</div>'
+        : '<div class="state"><h3>Nothing here yet</h3><p>Play a few songs and your profile fills up.</p></div>');
+
+    var out = $('#profOut');
+    if (out) out.addEventListener('click', signOut);
+    var inn = $('#profIn');
+    if (inn) inn.addEventListener('click', authShow);
+    var tr = $('#profTracks');
+    if (tr) bindTrackList(tr, state.recent.slice(0, 8));
+  }
+
   /* ---------- Liked ---------- */
   function renderLiked() {
     setNav('liked');
@@ -2693,6 +2838,7 @@ function goHero(hero, index) {
       return renderSearch(q);
     }
     if (name === 'liked') return renderLiked();
+    if (name === 'profile') return renderProfile();
     if (name === 'about') return renderAbout();
     if (name === 'playlist' && segs[1]) return renderCollection('playlist', segs[1]);
     if (name === 'album' && segs[1]) return renderCollection('album', segs[1]);
@@ -2755,18 +2901,6 @@ function goHero(hero, index) {
   });
   $('#vol').value = state.volume;
   $('#vol').style.setProperty('--p', (state.volume * 100) + '%');
-  $('#seek').addEventListener('input', function () {
-    this.__dragging = true;
-    this.style.setProperty('--p', (Number(this.value) / 10) + '%');
-    if (audio.duration) {
-      var t = (Number(this.value) / 1000) * audio.duration;
-      $('#tCur').textContent = fmt(t);
-    }
-  });
-  $('#seek').addEventListener('change', function () {
-    this.__dragging = false;
-    if (audio.duration) audio.currentTime = (Number(this.value) / 1000) * audio.duration;
-  });
 
   /* ---------- now playing sheet ---------- */
   var npEl = $('#np');
@@ -2812,16 +2946,7 @@ function goHero(hero, index) {
   $('#npShuffle').addEventListener('click', function () { $('#btnShuffle').click(); syncNPToggles(); });
   $('#npRepeat').addEventListener('click', function () { $('#btnRepeat').click(); syncNPToggles(); });
   $('#npLike').addEventListener('click', function () { if (current) toggleLike(current); });
-  $('#npSeek').addEventListener('input', function () {
-    this.__dragging = true;
-    this.style.setProperty('--p', (Number(this.value) / 10) + '%');
-    if (audio.duration) $('#npCur').textContent = fmt((Number(this.value) / 1000) * audio.duration);
-  });
-  $('#npSeek').addEventListener('change', function () {
-    this.__dragging = false;
-    if (audio.duration) audio.currentTime = (Number(this.value) / 1000) * audio.duration;
-  });
-
+  
   /* open from the player bar */
   $$('.p-left').forEach(function (el) {
     el.addEventListener('click', function (e) {
@@ -3081,11 +3206,13 @@ function goHero(hero, index) {
       return '<div class="set-acc"><span class="side-ava">' + esc((fb.user.email || 'U').charAt(0).toUpperCase()) + '</span>' +
         '<div class="set-acc-txt"><div class="set-acc-mail">' + esc(fb.user.email || 'Signed in') + '</div>' +
         '<div class="set-acc-sub">' + plural(state.liked.length, 'liked song') + ' · saved to your ID</div></div>' +
-        '<button class="mini-btn" data-acc="out">Sign out</button></div>';
+        '<button class="mini-btn" data-acc="out">Sign out</button></div>' +
+        '<a class="set-link" href="#/profile" style="margin-top:9px;justify-content:center">View profile</a>';
     }
     return '<p class="set-note" style="margin:0 0 12px">Guest mode — likes and history stay on this device. ' +
       'Create an ID to sync them everywhere.</p>' +
-      '<button class="btn primary sm" data-acc="in">Create / sign in</button>';
+      '<button class="btn primary sm" data-acc="in">Create / sign in</button>' +
+      '<a class="set-link" href="#/profile" style="margin-top:9px;justify-content:center">View profile</a>';
   }
 
   function bindAccount(scope) {
@@ -3200,7 +3327,13 @@ function goHero(hero, index) {
     { id: 'forest', name: 'Forest', c: ['#059669', '#10b981', '#a3e635'] },
     { id: 'ocean', name: 'Ocean', c: ['#0ea5e9', '#2563eb', '#22d3ee'] },
     { id: 'rose', name: 'Rose', c: ['#e11d48', '#a855f7', '#fb7185'] },
-    { id: 'mono', name: 'Mono', c: ['#3f3f46', '#52525b', '#d4d4d8'] }
+    { id: 'mono', name: 'Mono', c: ['#3f3f46', '#52525b', '#d4d4d8'] },
+    { id: 'midnight', name: 'Midnight', c: ['#1d4ed8', '#4f46e5', '#38bdf8'] },
+    { id: 'cherry', name: 'Cherry', c: ['#b91c1c', '#e11d48', '#fb923c'] },
+    { id: 'sand', name: 'Sand', c: ['#92400e', '#d97706', '#fde68a'] },
+    { id: 'mint', name: 'Mint', c: ['#0d9488', '#14b8a6', '#a7f3d0'] },
+    { id: 'lavender', name: 'Lavender', c: ['#7c3aed', '#a78bfa', '#f0abfc'] },
+    { id: 'cyber', name: 'Cyber', c: ['#0f766e', '#22d3ee', '#a3e635'] }
   ];
 
   function applyTheme(id) {
@@ -3242,8 +3375,266 @@ function goHero(hero, index) {
   $('#tabSettings').addEventListener('click', function (e) { e.preventDefault(); openSettings(); });
   $('#settingsClose').addEventListener('click', closeSettings);
   $('#settingsAbout').addEventListener('click', closeSettings);
+  makeTimeline($('#timeline'));
+  makeTimeline($('#npTimeline'));
+  setTimelineStyle(state.timeline);
+  $$('#tlStyles button').forEach(function (b) {
+    b.addEventListener('click', function () { setTimelineStyle(b.dataset.style); });
+  });
+
   $('#fadeToggle').addEventListener('click', function () { setFade(!state.fade); });
   $('#normToggle').addEventListener('click', function () { setNormalizer(!norm.on); });
+
+/* ---------- timeline: wave / dots / line, drawn on canvas ---------- */
+
+  function hashSeed(str) {
+    var h = 2166136261;
+    str = String(str || 'x');
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) || 1;
+  }
+
+  function seededRandom(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function makeTimeline(el) {
+    if (!el) return null;
+    var canvas = document.createElement('canvas');
+    el.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var tl = { el: el, canvas: canvas, ctx: ctx, ratio: 0, seed: 1, w: 0, h: 0, dragging: false, phase: 0 };
+
+    function themeColors() {
+      var cs = getComputedStyle(document.documentElement);
+      return {
+        a: (cs.getPropertyValue('--g2') || '#8b5cf6').trim(),
+        b: (cs.getPropertyValue('--g3') || '#22d3ee').trim(),
+        dim: 'rgba(255,255,255,.17)'
+      };
+    }
+
+    function layout() {
+      var r = el.getBoundingClientRect();
+      var dpr = window.devicePixelRatio || 1;
+      tl.w = Math.max(1, Math.round(r.width));
+      tl.h = Math.max(1, Math.round(r.height));
+      canvas.width = Math.round(tl.w * dpr);
+      canvas.height = Math.round(tl.h * dpr);
+      canvas.style.width = tl.w + 'px';
+      canvas.style.height = tl.h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      if (!tl.w) layout();
+      var c = themeColors(), w = tl.w, h = tl.h;
+      ctx.clearRect(0, 0, w, h);
+      var grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, c.a);
+      grad.addColorStop(1, c.b);
+      var played = w * tl.ratio;
+      var style = state.timeline;
+
+      if (style === 'dots') {
+        var dn = Math.max(16, Math.min(46, Math.floor(w / 13)));
+        var step = w / dn;
+        for (var j = 0; j < dn; j++) {
+          var cx = j * step + step / 2;
+          ctx.beginPath();
+          ctx.arc(cx, h / 2, 2.7, 0, Math.PI * 2);
+          ctx.fillStyle = cx <= played ? grad : c.dim;
+          ctx.fill();
+        }
+      } else if (style === 'line') {
+        var lh = 4, ly = (h - lh) / 2;
+        ctx.fillStyle = c.dim;
+        roundRectPath(ctx, 0, ly, w, lh, 2); ctx.fill();
+        if (played > 1) {
+          ctx.fillStyle = grad;
+          roundRectPath(ctx, 0, ly, Math.max(3, played), lh, 2); ctx.fill();
+        }
+      } else if (style === 'bars') {
+        var n = Math.max(26, Math.min(76, Math.floor(w / 6.5)));
+        var bw = w / n;
+        var rnd = seededRandom(tl.seed);
+        for (var i = 0; i < n; i++) {
+          var amp = 0.22 + rnd() * 0.78;
+          var bh = Math.max(3, amp * (h - 8));
+          var x = i * bw + bw * 0.16;
+          var bwidth = Math.max(2, bw * 0.66);
+          ctx.fillStyle = (x + bwidth * 0.5) <= played ? grad : c.dim;
+          roundRectPath(ctx, x, (h - bh) / 2, bwidth, bh, bwidth / 2);
+          ctx.fill();
+        }
+      } else {
+        /* living sine wave */
+        var mid = h / 2;
+        var amp2 = h * 0.40;
+        var layers = [
+          { f: 2.1, a: 1.0, s: 1.0, lw: 2.6, al: 1 },
+          { f: 3.3, a: 0.64, s: -0.74, lw: 1.9, al: 0.8 },
+          { f: 1.4, a: 0.46, s: 0.52, lw: 1.4, al: 0.55 }
+        ];
+        var ph = tl.phase || 0;
+
+        function wavePath(layer) {
+          ctx.beginPath();
+          for (var xx = 0; xx <= w; xx += 2) {
+            var env = 0.72 + 0.28 * Math.sin((xx / Math.max(1, w)) * Math.PI);
+            var yy = mid + Math.sin((xx / Math.max(1, w)) * Math.PI * 2 * layer.f + ph * layer.s) * amp2 * layer.a * env;
+            if (xx === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+          }
+        }
+
+        for (var li = 0; li < layers.length; li++) {
+          wavePath(layers[li]);
+          ctx.strokeStyle = li === 0 ? 'rgba(255,255,255,.36)' : 'rgba(255,255,255,.18)';
+          ctx.lineWidth = layers[li].lw;
+          ctx.stroke();
+        }
+
+        if (played > 1) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, played, h);
+          ctx.clip();
+          /* soft body under the curve */
+          wavePath(layers[0]);
+          ctx.lineTo(w, mid);
+          ctx.lineTo(0, mid);
+          ctx.closePath();
+          var areaGrad = ctx.createLinearGradient(0, mid - amp2, 0, mid + amp2);
+          areaGrad.addColorStop(0, 'rgba(255,255,255,.14)');
+          areaGrad.addColorStop(0.5, 'rgba(255,255,255,.05)');
+          areaGrad.addColorStop(1, 'rgba(255,255,255,.14)');
+          ctx.fillStyle = areaGrad;
+          ctx.fill();
+
+          ctx.shadowColor = 'rgba(120,200,255,.55)';
+          ctx.shadowBlur = 8;
+          for (var lj = 0; lj < layers.length; lj++) {
+            wavePath(layers[lj]);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = layers[lj].lw;
+            ctx.globalAlpha = layers[lj].al;
+            ctx.stroke();
+          }
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = 1;
+          ctx.restore();
+        }
+
+        if (tl.ratio > 0.001 && tl.ratio < 0.999) {
+          var hx = w * tl.ratio;
+          ctx.beginPath();
+          ctx.arc(hx, mid, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#fff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(hx, mid, 7, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,.16)';
+          ctx.fill();
+        }
+      }
+    }
+
+    function seekTo(clientX) {
+      var r = el.getBoundingClientRect();
+      var ratio = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+      tl.ratio = ratio;
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+      draw();
+    }
+
+    el.addEventListener('pointerdown', function (e) {
+      tl.dragging = true;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      seekTo(e.clientX);
+    });
+    el.addEventListener('pointermove', function (e) { if (tl.dragging) seekTo(e.clientX); });
+    el.addEventListener('pointerup', function () { tl.dragging = false; });
+    el.addEventListener('pointercancel', function () { tl.dragging = false; });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var d = (e.key === 'ArrowRight' ? 5 : -5);
+        audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + d));
+      }
+    });
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { layout(); draw(); }).observe(el);
+    } else {
+      window.addEventListener('resize', function () { layout(); draw(); });
+    }
+
+    tl.draw = draw;
+    tl.isVisible = function () {
+      var r = el.getBoundingClientRect();
+      return r.width > 4 && r.bottom > 0 && r.top < (window.innerHeight || 0);
+    };
+    tl.setRatio = function (r) {
+      if (tl.dragging) return;
+      tl.ratio = Math.max(0, Math.min(1, r || 0));
+      draw();
+    };
+    tl.setSeed = function (seed) { tl.seed = seed; draw(); };
+    tl.redraw = function () { layout(); draw(); };
+    setTimeout(function () { layout(); draw(); }, 30);
+    timelines.push(tl);
+    return tl;
+  }
+
+/* one shared animation loop keeps every sine timeline alive while music plays */
+  var tlAnim = null, tlLast = 0;
+
+  function tlTick(ts) {
+    var dt = tlLast ? Math.min(0.05, (ts - tlLast) / 1000) : 0.016;
+    tlLast = ts;
+    var playing = !audio.paused && !audio.ended;
+    if (playing) {
+      timelines.forEach(function (t) {
+        t.phase = (t.phase || 0) + dt * 2.1;
+        if (state.timeline === 'sine' && t.isVisible()) t.draw();
+      });
+      tlAnim = requestAnimationFrame(tlTick);
+    } else {
+      tlAnim = null;
+      tlLast = 0;
+    }
+  }
+
+  function startTimelineAnim() {
+    if (tlAnim || state.timeline !== 'sine') return;
+    tlLast = 0;
+    tlAnim = requestAnimationFrame(tlTick);
+  }
+
+  function setTimelineStyle(style) {
+    if (style === 'wave') style = 'sine';
+    state.timeline = (style === 'dots' || style === 'line' || style === 'bars') ? style : 'sine';
+    store('vibeify.timeline', state.timeline);
+    $$('#tlStyles button').forEach(function (b) { b.classList.toggle('on', b.dataset.style === state.timeline); });
+    timelines.forEach(function (t) { t.redraw(); });
+    if (state.timeline === 'sine' && !audio.paused) startTimelineAnim();
+  }
 
 /* ---------- smooth transitions + volume normalizer ---------- */
   var fadeTimer = null;
