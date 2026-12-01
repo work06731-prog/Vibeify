@@ -23,7 +23,7 @@
   --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075);
   --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
   --txt:#f6f6fb; --muted:#a4a4b6; --dim:#6a6a7d;
-  --dock:14px; --player-h:86px; --tab-h:0px;
+  --dock:14px; --player-h:100px; --tab-h:0px;
 }
 /* ---- themes: only the palette changes, layout stays ---- */
 :root,[data-theme="aurora"]{
@@ -252,6 +252,38 @@ em{font-style:normal}
 .bb-go svg{width:15px;height:15px}
 .banger-banner:hover .bb-go{background:var(--grad);transform:scale(1.06)}
 
+.mini-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;font-weight:700;
+  color:var(--muted);transition:.2s}
+.mini-link:hover{color:#fff;transform:translateX(2px)}
+.set-acc{display:flex;align-items:center;gap:12px}
+
+.bh-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.bb-count{font-size:12px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:.3px}
+.banger-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.banger-tab{padding:9px 16px;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--muted);
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:.2s;cursor:pointer}
+.banger-tab:hover{color:#fff;background:rgba(255,255,255,.1)}
+.banger-tab.on{color:#fff;background:var(--grad);
+  box-shadow:0 10px 24px -12px rgba(var(--b2),.9),inset 0 0 0 1px rgba(255,255,255,.22)}
+@media (max-width:900px){
+  .banger-tabs{gap:6px;margin:16px 0 2px}
+  .banger-tab{padding:8px 13px;font-size:11.5px}
+}
+
+/* button contrast pass */
+.btn.primary{text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.btn.primary svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.btn.ghost{color:#eef0f6}
+.player .icon-btn{color:#d4d4e4;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)}
+.player .icon-btn:hover{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.player .icon-btn svg{width:19px;height:19px}
+.player .icon-btn.on{color:#fff}
+.topbar .icon-btn{color:#d4d4e4}
+.set-link{color:#eceef5}
+.mini-btn{color:#fff}
+
 /* ---------------- Only Bangers ---------------- */
 .bangers-head{position:relative;margin-top:12px;padding:36px 38px;border-radius:26px;overflow:hidden;
   background:linear-gradient(120deg,rgba(var(--bA),.5),rgba(var(--bB),.2) 58%,rgba(6,12,20,.72));
@@ -453,11 +485,14 @@ html[data-world="bangers"] .embers{display:block}
   transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background-position .95s cubic-bezier(.2,.7,.3,1),color .2s}
 .btn svg{width:17px;height:17px;flex:none;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .btn:active{transform:scale(.965)}
-.btn.primary{background-image:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.3) 50%,transparent 66%),linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 58%),var(--grad);
-  background-size:230% 100%,100% 100%,100% 100%;background-position:250% 0,0 0,0 0;background-repeat:no-repeat;color:#fff;
-  box-shadow:0 14px 34px -14px rgba(var(--b2),1),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.22)}
-.btn.primary:hover{transform:translateY(-2px);background-position:-180% 0,0 0,0 0;
-  box-shadow:0 26px 50px -18px rgba(var(--b2),1),inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.primary{background:var(--grad);background-size:100% 100%;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 14px 34px -14px rgba(var(--b2),.95),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.primary::before{content:'';position:absolute;top:0;left:0;bottom:0;width:60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:translateX(-140%) skewX(-14deg);transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.btn.primary:hover::before{transform:translateX(320%) skewX(-14deg)}
+.btn.primary:hover{transform:translateY(-2px);
+  box-shadow:0 24px 46px -18px rgba(var(--b2),1),inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.6)}
 .btn.ghost{background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));color:#fff;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset 0 1px 0 rgba(255,255,255,.13)}
 .btn.ghost:hover{background-image:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));transform:translateY(-2px);
@@ -743,7 +778,7 @@ h1,h2,h3{margin:0;letter-spacing:-.8px}
 .banner button:hover{background:rgba(255,255,255,.25)}
 
 /* ---------------- timeline (wave / dots / line) ---------------- */
-.timeline{position:relative;flex:1;min-width:0;height:36px;cursor:pointer;touch-action:none;border-radius:8px;
+.timeline{position:relative;flex:1;min-width:0;height:30px;cursor:pointer;touch-action:none;border-radius:8px;
   transition:background .2s}
 .timeline:hover{background:rgba(255,255,255,.04)}
 .timeline canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -772,7 +807,7 @@ h1,h2,h3{margin:0;letter-spacing:-.8px}
 .p-meta{min-width:0}
 .p-title{font-weight:700;font-size:13.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-artist{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
-.p-center{display:flex;flex-direction:column;gap:7px;align-items:center;min-width:0}
+.p-center{display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0;justify-content:center;padding:0}
 .p-controls{display:flex;align-items:center;gap:12px}
 .play-btn{width:52px;height:52px;border-radius:50%;background:#fff;color:#05050a;display:grid;place-items:center;flex:none;position:relative;
   transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
@@ -1519,6 +1554,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   var ICONS = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.29 1.55.87l10.4-6.86a1 1 0 0 0 0-1.74L9.55 4.27A1 1 0 0 0 8 5.14z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.6"/><rect x="14" y="5" width="4" height="14" rx="1.6"/></svg>',
+    shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>',
     heartFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -1710,6 +1746,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     completed: stripUrls(store('vibeify.completed')),
     fade: store('vibeify.fade') !== 0,
     queueSource: 'home',
+    bangerTab: 'all',
     timeline: (function () {
       if (!store('vibeify.tlfix')) { store('vibeify.tlfix', 1); store('vibeify.timeline', 'line'); return 'line'; }
       var t = store('vibeify.timeline');
@@ -2210,7 +2247,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 
   /* audio events */
   audio.addEventListener('play', function () { setLoading(false); paintPlayIcon(true); });
-  audio.addEventListener('pause', function () { paintPlayIcon(false); });
+  audio.addEventListener('pause', function () { paintPlayIcon(false); savePlayback(true); });
   audio.addEventListener('ended', function () { markCompleted(current); next(true); });
   audio.addEventListener('error', function () {
     if (!audio.src) return;
@@ -2232,6 +2269,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     timelines.forEach(function (t) { t.setRatio(ratio); });
     $('#tCur').textContent = fmt(c);
     $('#tDur').textContent = fmt(d);
+    savePlayback(false);
     var npc = $('#npCur'), npd = $('#npDur');
     if (npc) npc.textContent = fmt(c);
     if (npd) npd.textContent = fmt(d);
@@ -3200,73 +3238,129 @@ function goHero(hero, index) {
 
 /* ---------- Only Bangers: endless hit songs ---------- */
   var BANGER_SOURCES = [
-    { k: 'pl', q: 'top 50' },
-    { k: 'pl', q: 'trending now' },
-    { k: 'pl', q: 'party hits' },
-    { k: 'pl', q: 'punjabi hits' },
-    { k: 'pl', q: 'bollywood dance' },
-    { k: 'pl', q: 'english hits' },
-    { k: 'ar', q: 'Arijit Singh' },
-    { k: 'ar', q: 'Diljit Dosanjh' },
-    { k: 'ar', q: 'Badshah' },
-    { k: 'ar', q: 'Karan Aujla' },
-    { k: 'ar', q: 'AP Dhillon' },
-    { k: 'ar', q: 'Neha Kakkar' },
-    { k: 'ar', q: 'Sidhu Moose Wala' },
-    { k: 'pl', q: 'workout' },
-    { k: 'pl', q: 'hip hop india' },
-    { k: 'ar', q: 'Ed Sheeran' },
-    { k: 'ar', q: 'The Weeknd' },
-    { k: 'sg', q: 'banger hits' },
-    { k: 'sg', q: 'party songs hindi' },
-    { k: 'sg', q: 'dance hits' },
-    { k: 'pl', q: 'romantic hits' },
-    { k: 'ar', q: 'Shreya Ghoshal' },
-    { k: 'ar', q: 'Pritam' },
-    { k: 'sg', q: 'punjabi bangers' }
+    { k: 'pl', q: 'top 50', t: 'bolly' },
+    { k: 'pl', q: 'trending now', t: 'party' },
+    { k: 'pl', q: 'party hits', t: 'party' },
+    { k: 'pl', q: 'punjabi hits', t: 'punjabi' },
+    { k: 'pl', q: 'bollywood dance', t: 'bolly' },
+    { k: 'pl', q: 'english hits', t: 'english' },
+    { k: 'ar', q: 'Arijit Singh', t: 'bolly' },
+    { k: 'ar', q: 'Diljit Dosanjh', t: 'punjabi' },
+    { k: 'ar', q: 'Badshah', t: 'party' },
+    { k: 'ar', q: 'Karan Aujla', t: 'punjabi' },
+    { k: 'ar', q: 'AP Dhillon', t: 'punjabi' },
+    { k: 'ar', q: 'Neha Kakkar', t: 'party' },
+    { k: 'ar', q: 'Sidhu Moose Wala', t: 'punjabi' },
+    { k: 'pl', q: 'workout', t: 'party' },
+    { k: 'pl', q: 'hip hop india', t: 'party' },
+    { k: 'ar', q: 'Ed Sheeran', t: 'english' },
+    { k: 'ar', q: 'The Weeknd', t: 'english' },
+    { k: 'sg', q: 'banger hits', t: 'all' },
+    { k: 'sg', q: 'party songs hindi', t: 'party' },
+    { k: 'sg', q: 'dance hits', t: 'party' },
+    { k: 'pl', q: 'romantic hits', t: 'bolly' },
+    { k: 'ar', q: 'Shreya Ghoshal', t: 'bolly' },
+    { k: 'ar', q: 'Pritam', t: 'bolly' },
+    { k: 'sg', q: 'punjabi bangers', t: 'punjabi' },
+    { k: 'ar', q: 'Taylor Swift', t: 'english' },
+    { k: 'pl', q: 'hip hop', t: 'english' }
   ];
 
-  var bangers = { items: [], seen: {}, src: 0, busy: false, done: false };
+  var BANGER_TABS = [
+    { id: 'all', name: 'All' },
+    { id: 'bolly', name: 'Bollywood' },
+    { id: 'punjabi', name: 'Punjabi' },
+    { id: 'english', name: 'English' },
+    { id: 'party', name: 'Party' }
+  ];
 
-  async function bangerSource(src) {
+
+  var bangers = { items: [], seen: {}, src: 0, busy: false, done: false, round: 0, order: [] };
+
+  function persistBangerSeen(list) {
+    try {
+      var seen = store('vibeify.bseen') || [];
+      list.forEach(function (x) { if (x && x.id && seen.indexOf(x.id) < 0) seen.push(x.id); });
+      store('vibeify.bseen', seen.slice(-80));
+    } catch (e) {}
+  }
+
+  async function bangerSource(src, round) {
+    round = round || 0;
     if (src.k === 'pl') {
-      var j = await api('/api/search/playlists', { query: src.q, page: 0, limit: 6 });
+      var j = await api('/api/search/playlists', { query: src.q, page: round, limit: 10 });
       var lists = resultsOf(j).map(playlistFrom).filter(Boolean);
       if (!lists.length) return [];
-      var d = await api('/api/playlists', { id: lists[0].id, limit: 50 });
+      var p = lists[Math.floor(Math.random() * lists.length)];
+      var d = await api('/api/playlists', { id: p.id, limit: 50 });
       return ((d && d.data && d.data.songs) || []).map(songFrom).filter(Boolean);
     }
     if (src.k === 'ar') {
       var ja = await api('/api/search/artists', { query: src.q, page: 0, limit: 1 });
       var a = resultsOf(ja).map(artistFrom).filter(Boolean)[0];
       if (!a) return [];
+      if (round > 0) {
+        try {
+          var ds = await api('/api/artists/' + encodeURIComponent(a.id) + '/songs', { page: round, limit: 20 });
+          var raw = ds && ds.data ? (Array.isArray(ds.data) ? ds.data : (ds.data.songs || ds.data.results || [])) : [];
+          var more = raw.map(songFrom).filter(Boolean);
+          if (more.length) return more;
+        } catch (e) { /* fall back to top songs */ }
+      }
       var da = await api('/api/artists', { id: a.id, songCount: 20, albumCount: 1 });
       return ((da && da.data && da.data.topSongs) || []).map(songFrom).filter(Boolean);
     }
-    var js = await api('/api/search/songs', { query: src.q, page: 0, limit: 20 });
+    var js = await api('/api/search/songs', { query: src.q, page: round, limit: 20 });
     return resultsOf(js).map(songFrom).filter(Boolean);
   }
 
-  async function bangersNext(want) {
+
+  async function bangersPass(want) {
     var out = [];
     if (bangers.busy) return out;
     bangers.busy = true;
     try {
-      while (bangers.src < BANGER_SOURCES.length && out.length < (want || 12)) {
-        var src = BANGER_SOURCES[bangers.src++];
+      var tab = state.bangerTab || 'all';
+      var guard = 0;
+      while (out.length < (want || 12) && guard++ < 30) {
+        if (bangers.src >= bangers.order.length) {
+          bangers.round++;
+          if (bangers.round > 5) { bangers.done = true; break; }
+          bangers.order = shuffled(BANGER_SOURCES.slice());
+          bangers.src = 0;
+        }
+        var src = bangers.order[bangers.src++];
+        if (tab !== 'all' && src.t !== tab && src.t !== 'all') continue;
         try {
-          var songs = await bangerSource(src);
+          var songs = await bangerSource(src, bangers.round);
           songs.forEach(function (x) {
             if (x && x.id && !bangers.seen[x.id]) { bangers.seen[x.id] = 1; out.push(x); }
           });
-        } catch (e) { /* try the next source */ }
+        } catch (e) { /* next source */ }
       }
-      if (bangers.src >= BANGER_SOURCES.length) bangers.done = true;
     } finally {
       bangers.busy = false;
     }
+    if (out.length) persistBangerSeen(out);
     return out;
   }
+
+  async function bangersNext(want) {
+    var out = await bangersPass(want);
+    if (!out.length) {
+      /* sab songs pehle dikh chuke — naya cycle shuru karo */
+      bangers.seen = {};
+      bangers.round = 0;
+      bangers.src = 0;
+      bangers.done = false;
+      bangers.order = shuffled(BANGER_SOURCES.slice());
+      try { store('vibeify.bseen', []); } catch (e) {}
+      out = await bangersPass(want);
+    }
+    return out;
+  }
+
+
 
   function bangerRow(s, i) {
     return trackRow(s, i);
@@ -3274,32 +3368,45 @@ function goHero(hero, index) {
 
   async function renderBangers() {
     setNav('bangers');
-    bangers = { items: [], seen: {}, src: 0, busy: false, done: false };
+    bangers = { items: [], seen: {}, src: 0, busy: false, done: false, round: 0, order: shuffled(BANGER_SOURCES.slice()) };
+    (store('vibeify.bseen') || []).forEach(function (id) { bangers.seen[id] = 1; });
     view.innerHTML =
       '<header class="bangers-head">' +
         '<div class="bh-txt"><span class="hero-kicker">Non-stop</span>' +
         '<h1>Only <em>Bangers</em></h1>' +
         '<p>Every song that hits — scroll all you want, the list keeps going.</p>' +
-        '<div class="hero-actions" style="margin-top:18px">' +
+        '<div class="bh-actions">' +
           '<button class="btn primary" id="bangersPlay">' + ICONS.play + 'Play all</button>' +
+          '<button class="btn ghost" id="bangersShuffle">' + ICONS.shuffle + 'Shuffle</button>' +
+          '<span class="bb-count" id="bbCount"></span>' +
         '</div></div>' +
       '</header>' +
+      '<div class="banger-tabs" id="bangerTabs">' +
+        BANGER_TABS.map(function (t) {
+          return '<button type="button" class="banger-tab' + (t.id === (state.bangerTab || 'all') ? ' on' : '') + '" data-tab="' + t.id + '">' + t.name + '</button>';
+        }).join('') +
+      '</div>' +
       '<div class="tracks" id="bangerList"></div>' +
       '<div class="banger-more" id="bangerMore"><span class="spin"></span> Loading more bangers…</div>';
 
     var list = $('#bangerList');
     var more = $('#bangerMore');
+    var countEl = $('#bbCount');
+
+    function paintCount() {
+      if (countEl) countEl.textContent = bangers.items.length + ' songs';
+    }
 
     async function loadMore() {
       var songs = await bangersNext(12);
       if (!songs.length) {
-        if (bangers.done) more.innerHTML = '<span>That’s all the bangers for now.</span>';
+        if (bangers.done) more.innerHTML = '<span>That’s all the bangers here — try another filter.</span>';
         return;
       }
       var start = bangers.items.length;
       songs.forEach(function (x) { bangers.items.push(x); });
-      var html = songs.map(function (x, k) { return bangerRow(x, start + k); }).join('');
-      list.insertAdjacentHTML('beforeend', html);
+      list.insertAdjacentHTML('beforeend', songs.map(function (x, k) { return bangerRow(x, start + k); }).join(''));
+      paintCount();
     }
 
     await loadMore();
@@ -3314,11 +3421,18 @@ function goHero(hero, index) {
     list.addEventListener('click', function (e) {
       var row = e.target.closest('.track');
       if (!row) return;
-      var i = Number(row.dataset.idx);
-      if (!isNaN(i) && bangers.items[i]) {
-        playList(bangers.items, i);
+      var idx = Number(row.dataset.idx);
+      if (!isNaN(idx) && bangers.items[idx]) {
+        playList(bangers.items, idx);
         state.queueSource = 'bangers';
       }
+    });
+
+    $('#bangerTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('.banger-tab');
+      if (!b || b.dataset.tab === state.bangerTab) return;
+      state.bangerTab = b.dataset.tab;
+      renderBangers();
     });
 
     $('#bangersPlay').addEventListener('click', function () {
@@ -3326,7 +3440,15 @@ function goHero(hero, index) {
       playList(bangers.items, 0);
       state.queueSource = 'bangers';
     });
+
+    $('#bangersShuffle').addEventListener('click', function () {
+      if (!bangers.items.length) { toast('Still loading…'); return; }
+      playList(shuffled(bangers.items), 0);
+      state.queueSource = 'bangers';
+      toast('Shuffling bangers');
+    });
   }
+
 
   /* ---------- Liked ---------- */
   function renderLiked() {
@@ -3606,6 +3728,8 @@ function goHero(hero, index) {
     } catch (e) { }
   }
 
+  window.addEventListener('pagehide', function () { savePlayback(true); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) savePlayback(true); });
   window.addEventListener('hashchange', router);
 
 /* ======================================================================
@@ -3796,12 +3920,12 @@ function goHero(hero, index) {
         '<div class="set-acc-txt"><div class="set-acc-mail">' + esc(fb.user.email || 'Signed in') + '</div>' +
         '<div class="set-acc-sub">' + plural(state.liked.length, 'liked song') + ' · saved to your ID</div></div>' +
         '<button class="mini-btn" data-acc="out">Sign out</button></div>' +
-        '<a class="set-link" href="#/profile" style="margin-top:9px;justify-content:center">View profile</a>';
+        '<a class="mini-link" href="#/profile">View profile</a>';
     }
     return '<p class="set-note" style="margin:0 0 12px">Guest mode — likes and history stay on this device. ' +
       'Create an ID to sync them everywhere.</p>' +
       '<button class="btn primary sm" data-acc="in">Create / sign in</button>' +
-      '<a class="set-link" href="#/profile" style="margin-top:9px;justify-content:center">View profile</a>';
+      '<a class="mini-link" href="#/profile">View profile</a>';
   }
 
   function bindAccount(scope) {
@@ -4239,6 +4363,54 @@ function goHero(hero, index) {
     if (state.timeline === 'sine' && !audio.paused) startTimelineAnim();
   }
 
+/* ---------- remember where the music stopped ---------- */
+  var lastSaveAt = 0;
+
+  function savePlayback(force) {
+    if (!current || !current.id) return;
+    var now = Date.now();
+    if (!force && now - lastSaveAt < 2500) return;
+    lastSaveAt = now;
+    try {
+      store('vibeify.last', {
+        song: slim(current),
+        queue: state.queue.slice(0, 40).map(slim),
+        idx: state.idx,
+        t: audio.currentTime || 0
+      });
+    } catch (e) {}
+  }
+
+  async function restorePlayback() {
+    var last = store('vibeify.last');
+    if (!last || !last.song || !last.song.id) return;
+    state.queue = (Array.isArray(last.queue) && last.queue.length) ? last.queue : [last.song];
+    state.idx = Math.max(0, Math.min(Number(last.idx) || 0, state.queue.length - 1));
+    current = state.queue[state.idx] || last.song;
+    paintNowPlaying(current);
+    paintSideNP(current);
+    renderQueue();
+    markPlayingCards();
+    var url = await resolveUrl(current);
+    if (!url) return;
+    audio.src = url;
+    audio.volume = state.volume;
+    audio.addEventListener('loadedmetadata', function once() {
+      audio.removeEventListener('loadedmetadata', once);
+      var t = Number(last.t) || 0;
+      if (t > 0 && isFinite(audio.duration) && t < audio.duration - 1) {
+        try { audio.currentTime = t; } catch (e) {}
+      }
+      var d = audio.duration || 0;
+      $('#tCur').textContent = fmt(audio.currentTime);
+      $('#tDur').textContent = fmt(d);
+      timelines.forEach(function (tl) { tl.setRatio(d ? audio.currentTime / d : 0); });
+      paintPlayIcon(false);
+    });
+    audio.load();
+    paintPlayIcon(false);
+  }
+
 /* ---------- smooth transitions + volume normalizer ---------- */
   var fadeTimer = null;
 
@@ -4448,6 +4620,7 @@ function goHero(hero, index) {
   })();
 
   router();
+  restorePlayback();
   initAuth();
 })();
 </script>
