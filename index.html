@@ -177,6 +177,174 @@ em{font-style:normal}
   .gcard-play{opacity:1;transform:none;width:32px;height:32px}
 }
 
+/* ============ redesign: editorial cards + serif headings ============ */
+.card{position:relative}
+.card .art{border-radius:22px;box-shadow:0 18px 40px -26px rgba(0,0,0,.95);overflow:hidden;isolation:isolate}
+.card .art::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:box-shadow .3s}
+.card:hover .art::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+
+.card .art-meta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:34px 13px 16px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.78) 100%)}
+.card .art-meta .t{margin:0;font-size:13.5px;font-weight:700;color:#fff;letter-spacing:-.2px;line-height:1.25;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.card .art-meta .s{margin:3px 0 0;font-size:11.5px;line-height:1.25;font-weight:600;color:rgba(255,255,255,.72);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .art.round .art-meta{padding:44px 12px 12px;text-align:center}
+.card .art.round .art-meta .t{font-size:12.5px}
+
+.cards{grid-auto-columns:186px;gap:14px}
+.cards>.card{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cards>.card:hover{transform:translateY(-5px)}
+
+.row-head h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:29px;letter-spacing:-.3px;line-height:1.15}
+.row-head h2::before{display:none}
+.row-head p{font-size:12px;letter-spacing:.2px;margin-top:2px}
+.row-head .more{font-size:11.5px}
+
+/* floating top bar */
+.topbar{margin-top:10px;padding:9px 12px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(18px) saturate(1.2)}
+.topbar.scrolled{background:rgba(10,10,16,.88);box-shadow:inset 0 0 0 1px var(--line2),0 18px 40px -28px #000}
+.topbar::after{display:none}
+
+/* detail headers get the same editorial type */
+.detail-info h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.6px}
+
+@media (max-width:900px){
+  .cards{grid-auto-columns:148px;gap:11px}
+  .row-head h2{font-size:23px}
+  .card .art{border-radius:18px}
+  .card .art-meta{padding:30px 10px 10px}
+  .card .art-meta .t{font-size:12.5px}
+  .card .art-meta .s{font-size:10.5px}
+  .topbar{border-radius:16px;padding:8px 10px}
+}
+
+/* captions back under the artwork */
+.card .art-meta{display:none !important}
+.card .t{margin-top:11px;font-size:13.5px;font-weight:700;color:var(--txt);letter-spacing:-.2px;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card .s{margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .art{border-radius:18px}
+.card.artist .t{text-align:center;margin-top:12px}
+.card.artist .s{text-align:center}
+@media (max-width:900px){
+  .card .t{font-size:12.5px;margin-top:9px}
+  .card .s{font-size:10.5px}
+  .card .art{border-radius:15px}
+}
+
+.banger-banner{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;margin-top:2px;
+  background:linear-gradient(100deg,rgba(var(--bA),.42),rgba(var(--bB),.18) 62%,rgba(255,255,255,.03));
+  box-shadow:inset 0 0 0 1px var(--line);transition:.25s}
+.banger-banner:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px -28px #000}
+.bb-fire{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff;
+  background:linear-gradient(135deg,#f97316,#e11d48);box-shadow:0 10px 24px -12px rgba(225,29,72,.9)}
+.bb-fire svg{width:22px;height:22px}
+.bb-txt{min-width:0;flex:1}
+.bb-txt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+.bb-txt small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:600}
+.bb-go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;
+  background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:.2s}
+.bb-go svg{width:15px;height:15px}
+.banger-banner:hover .bb-go{background:var(--grad);transform:scale(1.06)}
+
+/* ---------------- Only Bangers ---------------- */
+.bangers-head{position:relative;margin-top:12px;padding:36px 38px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(120deg,rgba(var(--bA),.5),rgba(var(--bB),.2) 58%,rgba(6,12,20,.72));
+  box-shadow:inset 0 0 0 1px var(--line),0 30px 70px -50px rgba(var(--b1),1)}
+.bangers-head h1{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(34px,5vw,58px);font-weight:400;
+  letter-spacing:-1.2px;margin:12px 0 10px;line-height:1.05}
+.bangers-head h1 em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bangers-head p{color:var(--muted);font-size:13.5px;max-width:48ch;line-height:1.6}
+.banger-more{display:flex;align-items:center;justify-content:center;gap:10px;padding:28px;color:var(--dim);
+  font-size:12.5px;font-weight:600;letter-spacing:.2px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.16);border-top-color:var(--g3);
+  animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){
+  .bangers-head{padding:26px 20px;border-radius:20px}
+  .bangers-head h1{margin:10px 0 8px}
+  .bangers-head p{font-size:12.5px}
+}
+
+/* ================= bangers world ================= */
+html[data-world="bangers"]{
+  --g1:#ff3d00; --g2:#ff6a00; --g3:#ffc400;
+  --b1:255,80,0; --b2:255,190,0; --bA:150,25,0; --bB:255,106,0;
+  --t1:#ffd8a8; --t2:#ffe08a; --t3:#ffb703;
+  --bg:#080200; --bg2:#120400;
+  --line:rgba(255,140,60,.14); --line2:rgba(255,170,80,.28);
+}
+html[data-world="bangers"] body{
+  background:
+    radial-gradient(1100px 620px at 15% -8%, rgba(255,70,0,.28), transparent 62%),
+    radial-gradient(900px 520px at 88% 2%, rgba(255,160,0,.18), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(120,0,0,.35), transparent 62%),
+    #080200;
+}
+html[data-world="bangers"] .sidebar{
+  background:linear-gradient(180deg,rgba(60,12,0,.55),rgba(10,2,0,.92));
+  border-right-color:rgba(255,120,40,.16);
+}
+html[data-world="bangers"] .nav a.active{
+  background:linear-gradient(90deg,rgba(255,80,0,.35),rgba(255,180,0,.12));
+  box-shadow:inset 0 0 0 1px rgba(255,150,60,.35);
+}
+html[data-world="bangers"] .player{
+  background:linear-gradient(180deg,rgba(40,10,0,.92),rgba(12,3,0,.96));
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,140,60,.22),0 0 60px -30px rgba(255,90,0,.8);
+}
+html[data-world="bangers"] .topbar{
+  background:linear-gradient(180deg,rgba(60,15,0,.5),rgba(20,5,0,.35));
+  box-shadow:inset 0 0 0 1px rgba(255,140,60,.18);
+}
+html[data-world="bangers"] .row-head h2{color:#fff5e6}
+html[data-world="bangers"] .card .art{box-shadow:0 18px 40px -26px rgba(0,0,0,1),0 0 0 1px rgba(255,120,40,.18)}
+html[data-world="bangers"] .card:hover .art{box-shadow:0 22px 50px -22px rgba(0,0,0,1),0 0 0 1px rgba(255,150,50,.5),0 0 44px -14px rgba(255,90,0,.9)}
+html[data-world="bangers"] .tracks .track:hover{background:rgba(255,90,0,.1)}
+html[data-world="bangers"] .tracks .track.playing{background:linear-gradient(90deg,rgba(255,80,0,.18),transparent)}
+
+.embers{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+html[data-world="bangers"] .embers{display:block}
+.embers i{position:absolute;bottom:-24px;width:4px;height:4px;border-radius:50%;background:#ff9a3c;
+  box-shadow:0 0 10px #ff5a00,0 0 22px #ff3d00;opacity:0;animation:emberUp linear infinite}
+@keyframes emberUp{
+  0%{transform:translate3d(0,0,0) scale(.6);opacity:0}
+  12%{opacity:.95}
+  100%{transform:translate3d(24px,-112vh,0) scale(.2);opacity:0}
+}
+.embers i:nth-child(1){left:6%;animation-duration:11s;animation-delay:0s}
+.embers i:nth-child(2){left:14%;animation-duration:14s;animation-delay:2.2s}
+.embers i:nth-child(3){left:23%;animation-duration:9s;animation-delay:4.1s}
+.embers i:nth-child(4){left:31%;animation-duration:16s;animation-delay:1.2s}
+.embers i:nth-child(5){left:39%;animation-duration:12s;animation-delay:6s}
+.embers i:nth-child(6){left:47%;animation-duration:10s;animation-delay:3.4s}
+.embers i:nth-child(7){left:55%;animation-duration:15s;animation-delay:.6s}
+.embers i:nth-child(8){left:63%;animation-duration:13s;animation-delay:5.2s}
+.embers i:nth-child(9){left:71%;animation-duration:9.5s;animation-delay:2.8s}
+.embers i:nth-child(10){left:79%;animation-duration:17s;animation-delay:7.4s}
+.embers i:nth-child(11){left:87%;animation-duration:11.5s;animation-delay:4.8s}
+.embers i:nth-child(12){left:94%;animation-duration:14.5s;animation-delay:1.8s}
+
+/* ================= bangers splash ================= */
+.bsplash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#070100;overflow:hidden;
+  animation:bsIn .5s ease both}
+.bsplash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95;filter:saturate(1.15) contrast(1.05)}
+.bsplash::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 50%,transparent 30%,rgba(0,0,0,.75) 100%)}
+.bsplash .bs-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(600px 300px at 50% 60%,rgba(255,90,0,.45),transparent 70%);animation:bsPulse 1.6s ease-in-out infinite}
+@keyframes bsPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.bsplash.out{animation:bsOut .6s ease forwards}
+@keyframes bsIn{from{opacity:0}to{opacity:1}}
+@keyframes bsOut{to{opacity:0;visibility:hidden}}
+.bs-fallback{position:relative;z-index:2;text-align:center;color:#ffd8a8;font-weight:800;letter-spacing:.4em;
+  text-transform:uppercase;font-size:13px;animation:bsPulse 1.2s ease-in-out infinite}
+
 /* ---------------- motion ---------------- */
 @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #view.enter{animation:viewIn .4s cubic-bezier(.2,.8,.2,1)}
@@ -221,7 +389,7 @@ em{font-style:normal}
 .card:hover .art{box-shadow:0 18px 40px -18px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 1px rgba(var(--b2),.35),0 0 34px -18px rgba(var(--b2),.9)}
 
 /* ---------------- layout ---------------- */
-.app{position:relative;z-index:1;display:grid;grid-template-columns:262px 1fr;height:100dvh}
+.app{position:relative;z-index:1;position:relative;z-index:1;display:grid;grid-template-columns:262px 1fr;height:100dvh}
 .sidebar{
   display:flex;flex-direction:column;gap:6px;padding:20px 16px calc(var(--player-h) + var(--dock) + 16px);
   border-right:1px solid var(--line);
@@ -977,6 +1145,8 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 </style>
 </head>
 <body>
+<div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
 
 <div class="splash" id="splash">
   <video id="splashVideo" src="animation.mp4" autoplay muted playsinline preload="auto"></video>
@@ -1004,6 +1174,10 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
       <a href="#/liked" data-nav="liked">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>
         Liked Songs
+      </a>
+      <a href="#/bangers" data-nav="bangers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 4 4 5.5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5C10.5 11 11 9.5 11 8c0-1.7.4-3.4 1-5z"/><path d="M12 21a6 6 0 0 0 6-6"/></svg>
+        Only Bangers
       </a>
     </nav>
 
@@ -1075,6 +1249,10 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
   <a href="#/search" data-nav="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     Search
+  </a>
+  <a href="#/bangers" data-nav="bangers">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 4 4 5.5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5C10.5 11 11 9.5 11 8c0-1.7.4-3.4 1-5z"/><path d="M12 21a6 6 0 0 0 6-6"/></svg>
+    Bangers
   </a>
   <a href="#/liked" data-nav="liked">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>
@@ -1531,6 +1709,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     recent: stripUrls(store('vibeify.recent')),
     completed: stripUrls(store('vibeify.completed')),
     fade: store('vibeify.fade') !== 0,
+    queueSource: 'home',
     timeline: (function () {
       if (!store('vibeify.tlfix')) { store('vibeify.tlfix', 1); store('vibeify.timeline', 'line'); return 'line'; }
       var t = store('vibeify.timeline');
@@ -1858,6 +2037,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
 
 
   function playList(list, index) {
+    state.queueSource = 'home';
     state.queue = list.map(function (s) { return Object.assign({}, s); });
     state.idx = Math.max(0, Math.min(index || 0, state.queue.length - 1));
     renderQueue();
@@ -1990,8 +2170,17 @@ input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:tra
     } else {
       state.idx++;
       if (state.idx >= state.queue.length) {
-        if (state.repeat === 'all') state.idx = 0;
-        else { state.idx = state.queue.length - 1; audio.pause(); return; }
+        if (state.repeat === 'all') { state.idx = 0; }
+        else if (state.queueSource === 'bangers') {
+          bangersNext(8).then(function (more) {
+            if (!more.length) { state.idx = state.queue.length - 1; audio.pause(); return; }
+            var at = state.queue.length;
+            more.forEach(function (x) { state.queue.push(x); });
+            state.idx = at;
+            loadCurrent();
+          });
+          return;
+        } else { state.idx = state.queue.length - 1; audio.pause(); return; }
       }
     }
     loadCurrent();
@@ -2560,6 +2749,16 @@ function goHero(hero, index) {
       });
     }
 
+    /* Only Bangers entry */
+    var bSec = document.createElement('section');
+    bSec.className = 'row';
+    bSec.innerHTML = '<div class="row-head"><div><h2>Only Bangers</h2><p>Every song that hits — endless</p></div>' +
+      '<a class="more" href="#/bangers">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a></div>' +
+      '<a class="banger-banner" href="#/bangers"><span class="bb-fire">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 4 4 5.5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5C10.5 11 11 9.5 11 8c0-1.7.4-3.4 1-5z"/></svg>' +
+      '</span><span class="bb-txt"><b>Play the bangers</b><small>Non-stop hits · never ends</small></span><span class="bb-go">' + ICONS.play + '</span></a>';
+    view.appendChild(bSec);
+
     /* curated rows — built from real playlists, not keyword searches */
     discoverRow('Trending Now', 'What everyone is playing right now', 'trending now', 0);
     discoverRow('Top Charts', 'The songs climbing fastest', 'top 50', 0);
@@ -2999,6 +3198,136 @@ function goHero(hero, index) {
     if (tr) bindTrackList(tr, state.recent.slice(0, 8));
   }
 
+/* ---------- Only Bangers: endless hit songs ---------- */
+  var BANGER_SOURCES = [
+    { k: 'pl', q: 'top 50' },
+    { k: 'pl', q: 'trending now' },
+    { k: 'pl', q: 'party hits' },
+    { k: 'pl', q: 'punjabi hits' },
+    { k: 'pl', q: 'bollywood dance' },
+    { k: 'pl', q: 'english hits' },
+    { k: 'ar', q: 'Arijit Singh' },
+    { k: 'ar', q: 'Diljit Dosanjh' },
+    { k: 'ar', q: 'Badshah' },
+    { k: 'ar', q: 'Karan Aujla' },
+    { k: 'ar', q: 'AP Dhillon' },
+    { k: 'ar', q: 'Neha Kakkar' },
+    { k: 'ar', q: 'Sidhu Moose Wala' },
+    { k: 'pl', q: 'workout' },
+    { k: 'pl', q: 'hip hop india' },
+    { k: 'ar', q: 'Ed Sheeran' },
+    { k: 'ar', q: 'The Weeknd' },
+    { k: 'sg', q: 'banger hits' },
+    { k: 'sg', q: 'party songs hindi' },
+    { k: 'sg', q: 'dance hits' },
+    { k: 'pl', q: 'romantic hits' },
+    { k: 'ar', q: 'Shreya Ghoshal' },
+    { k: 'ar', q: 'Pritam' },
+    { k: 'sg', q: 'punjabi bangers' }
+  ];
+
+  var bangers = { items: [], seen: {}, src: 0, busy: false, done: false };
+
+  async function bangerSource(src) {
+    if (src.k === 'pl') {
+      var j = await api('/api/search/playlists', { query: src.q, page: 0, limit: 6 });
+      var lists = resultsOf(j).map(playlistFrom).filter(Boolean);
+      if (!lists.length) return [];
+      var d = await api('/api/playlists', { id: lists[0].id, limit: 50 });
+      return ((d && d.data && d.data.songs) || []).map(songFrom).filter(Boolean);
+    }
+    if (src.k === 'ar') {
+      var ja = await api('/api/search/artists', { query: src.q, page: 0, limit: 1 });
+      var a = resultsOf(ja).map(artistFrom).filter(Boolean)[0];
+      if (!a) return [];
+      var da = await api('/api/artists', { id: a.id, songCount: 20, albumCount: 1 });
+      return ((da && da.data && da.data.topSongs) || []).map(songFrom).filter(Boolean);
+    }
+    var js = await api('/api/search/songs', { query: src.q, page: 0, limit: 20 });
+    return resultsOf(js).map(songFrom).filter(Boolean);
+  }
+
+  async function bangersNext(want) {
+    var out = [];
+    if (bangers.busy) return out;
+    bangers.busy = true;
+    try {
+      while (bangers.src < BANGER_SOURCES.length && out.length < (want || 12)) {
+        var src = BANGER_SOURCES[bangers.src++];
+        try {
+          var songs = await bangerSource(src);
+          songs.forEach(function (x) {
+            if (x && x.id && !bangers.seen[x.id]) { bangers.seen[x.id] = 1; out.push(x); }
+          });
+        } catch (e) { /* try the next source */ }
+      }
+      if (bangers.src >= BANGER_SOURCES.length) bangers.done = true;
+    } finally {
+      bangers.busy = false;
+    }
+    return out;
+  }
+
+  function bangerRow(s, i) {
+    return trackRow(s, i);
+  }
+
+  async function renderBangers() {
+    setNav('bangers');
+    bangers = { items: [], seen: {}, src: 0, busy: false, done: false };
+    view.innerHTML =
+      '<header class="bangers-head">' +
+        '<div class="bh-txt"><span class="hero-kicker">Non-stop</span>' +
+        '<h1>Only <em>Bangers</em></h1>' +
+        '<p>Every song that hits — scroll all you want, the list keeps going.</p>' +
+        '<div class="hero-actions" style="margin-top:18px">' +
+          '<button class="btn primary" id="bangersPlay">' + ICONS.play + 'Play all</button>' +
+        '</div></div>' +
+      '</header>' +
+      '<div class="tracks" id="bangerList"></div>' +
+      '<div class="banger-more" id="bangerMore"><span class="spin"></span> Loading more bangers…</div>';
+
+    var list = $('#bangerList');
+    var more = $('#bangerMore');
+
+    async function loadMore() {
+      var songs = await bangersNext(12);
+      if (!songs.length) {
+        if (bangers.done) more.innerHTML = '<span>That’s all the bangers for now.</span>';
+        return;
+      }
+      var start = bangers.items.length;
+      songs.forEach(function (x) { bangers.items.push(x); });
+      var html = songs.map(function (x, k) { return bangerRow(x, start + k); }).join('');
+      list.insertAdjacentHTML('beforeend', html);
+    }
+
+    await loadMore();
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !bangers.done) loadMore();
+      }, { rootMargin: '500px 0px' });
+      io.observe(more);
+    }
+
+    list.addEventListener('click', function (e) {
+      var row = e.target.closest('.track');
+      if (!row) return;
+      var i = Number(row.dataset.idx);
+      if (!isNaN(i) && bangers.items[i]) {
+        playList(bangers.items, i);
+        state.queueSource = 'bangers';
+      }
+    });
+
+    $('#bangersPlay').addEventListener('click', function () {
+      if (!bangers.items.length) { toast('Still loading…'); return; }
+      playList(bangers.items, 0);
+      state.queueSource = 'bangers';
+    });
+  }
+
   /* ---------- Liked ---------- */
   function renderLiked() {
     setNav('liked');
@@ -3028,6 +3357,29 @@ function goHero(hero, index) {
   /* ======================================================================
      Router
      ====================================================================== */
+
+  /* ---------- bangers splash + world ---------- */
+  function playBangerSplash() {
+    if (document.querySelector('.bsplash')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var el = document.createElement('div');
+    el.className = 'bsplash';
+    el.innerHTML = '<img src="banger-splash.gif" alt="">' +
+      '<div class="bs-glow"></div>' +
+      '<div class="bs-fallback" style="display:none">Entering the fire</div>';
+    document.body.appendChild(el);
+    var img = el.querySelector('img');
+    img.addEventListener('error', function () {
+      img.style.display = 'none';
+      var f = el.querySelector('.bs-fallback');
+      if (f) f.style.display = '';
+    });
+    setTimeout(function () {
+      el.classList.add('out');
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 700);
+    }, 2400);
+  }
+
   function router() {
     var raw = (location.hash || '#/home').replace(/^#/, '');
     if (!raw || raw === '/') raw = '/home';
@@ -3035,6 +3387,14 @@ function goHero(hero, index) {
     var segs = parts[0].split('/').filter(Boolean);
     var params = new URLSearchParams(parts[1] || '');
     var name = segs[0] || 'home';
+    var prev = router.__last || null;
+    router.__last = name;
+    if (name === 'bangers' && prev !== 'bangers') {
+      document.documentElement.setAttribute('data-world', 'bangers');
+      playBangerSplash();
+    } else if (name !== 'bangers') {
+      document.documentElement.removeAttribute('data-world');
+    }
     top();
     view.classList.remove('enter');
     void view.offsetWidth;
@@ -3047,6 +3407,7 @@ function goHero(hero, index) {
     }
     if (name === 'liked') return renderLiked();
     if (name === 'profile') return renderProfile();
+    if (name === 'bangers') return renderBangers();
     if (name === 'about') return renderAbout();
     if (name === 'playlist' && segs[1]) return renderCollection('playlist', segs[1]);
     if (name === 'album' && segs[1]) return renderCollection('album', segs[1]);
