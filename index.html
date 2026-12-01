@@ -1406,23 +1406,40 @@ body{background:radial-gradient(900px 520px at 12% -10%,rgba(var(--b1),.09),tran
   .cards{grid-auto-columns:158px}
   .row-head h2{font-size:24px}
 }
+@media (min-width:769px) and (max-width:900px){
+  .bento{grid-template-columns:1.35fr .85fr;grid-template-rows:1fr 1fr;gap:var(--sp3)}
+  .bento .hero{grid-column:1;grid-row:span 2;min-height:0}
+  .bento .btile{min-width:0}
+  .btile{padding:12px 13px;gap:10px}
+  .bt-ico{width:34px;height:34px;border-radius:10px}
+  .bt-txt b{font-size:13px}
+  .bt-txt small{font-size:10.5px}
+}
 @media (max-width:900px){
-  .bento{grid-template-columns:1fr;grid-template-rows:auto auto auto}
-  .bento .hero{grid-row:auto;min-height:0}
   .cards{grid-auto-columns:150px}
 }
 @media (max-width:768px){
   .topbar{height:56px;padding:0 var(--sp4)}
   .tb-nav{display:none}
   .tb-brand b{display:none}
-  .main{padding:0 var(--sp4) calc(var(--player-h) + 34px)}
+  .main{
+    padding-left:var(--sp4);
+    padding-right:var(--sp4);
+    padding-bottom:calc(var(--player-h) + var(--tab-h) + 44px + env(safe-area-inset-bottom, 0px));
+  }
+  .bento{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .bento .hero{grid-row:auto;min-height:0}
   .greet h1{font-size:21px}
   .row{margin-top:var(--sp6)}
   .row-head h2{font-size:23px}
   .cards{grid-auto-columns:150px}
 }
 @media (max-width:420px){
-  .main{padding:0 var(--sp3) calc(var(--player-h) + 34px)}
+  .main{
+    padding-left:var(--sp3);
+    padding-right:var(--sp3);
+    padding-bottom:calc(var(--player-h) + var(--tab-h) + 48px + env(safe-area-inset-bottom, 0px));
+  }
   .hero{min-height:0}
   .hero-txt{padding:22px 20px 34px}
   .cards{grid-auto-columns:138px;gap:10px}
@@ -1535,6 +1552,9 @@ body{background:radial-gradient(900px 520px at 12% -10%,rgba(var(--b1),.09),tran
         <kbd>/</kbd>
       </form>
       <div class="tb-right">
+        <button class="icon-btn" id="topSettings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        </button>
         <button class="icon-btn" id="btnQueue" title="Queue" aria-label="Queue">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
         </button>
@@ -5288,6 +5308,8 @@ function goHero(hero, index) {
 
   $('#sideSettings').addEventListener('click', function (e) { e.preventDefault(); openSettings(); });
   $('#tabSettings').addEventListener('click', function (e) { e.preventDefault(); openSettings(); });
+  var topSettingsBtn = $('#topSettings');
+  if (topSettingsBtn) topSettingsBtn.addEventListener('click', function (e) { e.preventDefault(); openSettings(); });
   $('#settingsClose').addEventListener('click', closeSettings);
   var apiTestBtn = $('#apiTest');
   if (apiTestBtn) apiTestBtn.addEventListener('click', async function () {
