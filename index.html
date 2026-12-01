@@ -1752,7 +1752,7 @@ body{background:radial-gradient(900px 520px at 12% -10%,rgba(var(--b1),.09),tran
     <section class="set-sec">
       <h4>More</h4>
       <div class="set-row">
-        <div><b>Connection test</b><small>Music API se connection check karo</small></div>
+        <div><b>Connection test</b><small>Music API se connection check </small></div>
         <button class="mini-btn" id="apiTest" type="button">Test</button>
       </div>
       <div class="api-test" id="apiTestOut"></div>
@@ -5320,7 +5320,7 @@ function goHero(hero, index) {
     try {
       var j = await api('/api/search/songs', { query: 'arijit', page: 0, limit: 3 });
       var n = (resultsOf(j) || []).length;
-      out.textContent = 'OK — ' + n + ' songs mile (' + (Date.now() - t0) + 'ms)';
+      out.textContent = 'OK — ' + n + ' songs  (' + (Date.now() - t0) + 'ms)';
       out.className = 'api-test ok';
     } catch (e) {
       out.textContent = 'FAIL — ' + (e && e.message ? e.message : 'unknown');
